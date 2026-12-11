@@ -1,0 +1,3510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudy Pictures — Real Estate Photo Editing Studio</title>
+  <meta name="description" content="Cloudy Pictures offers professional real estate photo editing, HDR blending, Day to Dusk conversion, Flambient retouching, Virtual Staging, and unwanted object removal." />
+  <meta property="og:title" content="Cloudy Pictures — Real Estate Photo Editing Studio" />
+  <meta property="og:description" content="Professional real estate photo editing, HDR blending, Day to Dusk conversion, Flambient retouching, and Virtual Staging." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/cloudypictures-assets/favicon.ico" />
+  <link rel="apple-touch-icon" href="/cloudypictures-assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sans: 'Inter Tight', "Helvetica Neue", Arial, sans-serif;
+      --serif: 'Newsreader', "Iowan Old Style", Georgia, serif;
+      --blue: #FF5A1F;
+      --blue-hover: #E04810;
+      --ink: #14161c;
+      --muted: #6f7480;
+      --line: #e6e7ea;
+      --paper: #ffffff;
+      --backdrop: #bdbdbd;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* White sheet framing the entire page */
+    .sheet {
+      background: var(--paper);
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 6px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(440px, 46.6vw, calc(100svh - 12px));
+      overflow: hidden;
+      background-color: #4f9be8;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70");
+      background-size: cover;
+      background-position: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tear-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .btn-primary {
+      height: 52px;
+      padding: 0 32px;
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 500;
+      border: 0;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .hero-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 10px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .hero-hint.hidden {
+      opacity: 0;
+      transform: translate(-50%, 6px);
+    }
+
+    /* ============================================================
+       INTRO & LOGO STRIP
+       ============================================================ */
+    .intro {
+      padding: clamp(56px, 6.8vw, 96px) clamp(20px, 4vw, 48px) clamp(44px, 5.5vw, 76px);
+      text-align: center;
+    }
+
+    .proof-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      max-width: 780px;
+      margin: 0 auto clamp(26px, 3vw, 42px);
+    }
+
+    .proof-hairline {
+      flex: 1;
+      height: 1px;
+      min-width: 24px;
+    }
+
+    .proof-hairline.left {
+      background: linear-gradient(to left, var(--line), transparent);
+    }
+
+    .proof-hairline.right {
+      background: linear-gradient(to right, var(--line), transparent);
+    }
+
+    .proof-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo-img {
+      height: 24px;
+      width: 22px;
+      display: block;
+      object-fit: cover;
+      object-position: left center;
+      flex-shrink: 0;
+    }
+
+    .footer .brand-logo-img {
+      height: 18px;
+      width: 17px;
+    }
+
+    .brand-name-txt {
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .proof-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--line);
+    }
+
+    .proof-text {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .display-serif {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 72;
+      margin: 0;
+    }
+
+    .intro-headline {
+      font-size: clamp(40px, 4.7vw, 68px);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    .reveal-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .reveal-line > span {
+      display: block;
+      transform: translateY(108%);
+      transition: transform 1s var(--ease);
+      will-change: transform;
+    }
+
+    .reveal-line:nth-child(2) > span {
+      transition-delay: 90ms;
+    }
+
+    .is-visible .reveal-line > span {
+      transform: translateY(0);
+    }
+
+    /* Logo strip */
+    .logo-strip {
+      margin: 0 -6px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+      will-change: transform;
+    }
+
+    .logo-strip:hover .logo-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-33.333333%, 0, 0); }
+    }
+
+    .logo-set {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .logo-cell {
+      width: 224.5px;
+      height: 67px;
+      flex: 0 0 224.5px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+      user-select: none;
+    }
+
+    .logo-cell:hover {
+      color: var(--ink);
+      background-color: #f6f7f8;
+    }
+
+    .logo-cell svg {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .wm-orbita {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .wm-quillhub {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .wm-bascule {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .wm-tessera {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 32;
+    }
+
+    .wm-monorow {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+    }
+
+    .wm-interlock {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+    }
+
+    .wm-clove {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    /* ============================================================
+       FEATURES
+       ============================================================ */
+    .features {
+      padding: clamp(70px, 10.4vw, 150px) clamp(20px, 4.4vw, 64px) clamp(64px, 8.8vw, 128px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 43.5%;
+      gap: clamp(32px, 4.5vw, 72px);
+      align-items: stretch;
+    }
+
+    .features-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Scroll reveal stagger inside features */
+    .feat-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .features.is-visible .feat-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .features.is-visible .feat-reveal[data-stagger="1"] { transition-delay: 0ms; }
+    .features.is-visible .feat-reveal[data-stagger="2"] { transition-delay: 70ms; }
+    .features.is-visible .feat-reveal[data-stagger="3"] { transition-delay: 140ms; }
+    .features.is-visible .feat-reveal[data-stagger="4"] { transition-delay: 210ms; }
+    .features.is-visible .feat-reveal[data-stagger="5"] { transition-delay: 110ms; }
+
+    /* Blue tab bar */
+    .tab-bar {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      height: 52px;
+      padding: 6px;
+      background: var(--blue);
+      border-radius: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: stretch;
+      margin-bottom: clamp(32px, 4vw, 56px);
+    }
+
+    .tab-slab {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      background: var(--paper);
+      border-radius: 0;
+      z-index: 1;
+      transform: translateX(0%);
+      transition: transform 0.55s var(--ease);
+      will-change: transform;
+    }
+
+    .tab-progress-track {
+      position: absolute;
+      left: 6px;
+      bottom: 2px;
+      width: calc((100% - 12px) / 4);
+      height: 2px;
+      z-index: 3;
+      pointer-events: none;
+      transform: translateX(0%);
+      transition: transform 0.55s var(--ease), opacity 0.3s var(--ease);
+    }
+
+    .tab-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 0 6px;
+      white-space: nowrap;
+      transition: color 0.35s var(--ease);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    /* Swapping copy block */
+    .tab-copy {
+      transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), filter 0.26s var(--ease);
+      will-change: opacity, transform, filter;
+    }
+
+    .tab-copy.is-swapping {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+    }
+
+    .feat-heading {
+      font-size: clamp(34px, 3.75vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 8.7em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .feat-desc {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 27.5em;
+    }
+
+    /* 2x2 Feature items pinned to bottom */
+    .feat-grid {
+      margin-top: auto;
+      padding-top: clamp(32px, 4.2vw, 58px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 34px;
+      transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), filter 0.26s var(--ease);
+    }
+
+    .feat-grid.is-swapping {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+    }
+
+    .feat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .feat-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--blue);
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .feat-item-title {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .feat-item-sub {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Image card + Glass Chart Card */
+    .features-media {
+      position: relative;
+      min-height: clamp(340px, 37.5vw, 540px);
+      overflow: hidden;
+      border-radius: 0;
+      background-color: #629be0;
+      isolation: isolate;
+    }
+
+    .statues-img {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.35s var(--ease);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .chart-card {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 54%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 20px 44px rgba(20, 22, 28, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.48);
+      transform-style: preserve-3d;
+      transform: perspective(760px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+      transition: transform 0.32s var(--ease);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .chart-panel {
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 18px 14px 12px;
+      position: relative;
+    }
+
+    .chart-plot {
+      position: relative;
+      height: 138px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      padding-top: 8px;
+    }
+
+    .chart-bar-wrap {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chart-bar {
+      width: 100%;
+      height: 10%;
+      background: #e9ebef;
+      border-radius: 5px;
+      position: relative;
+      transition: height 0.9s var(--ease), background-color 0.45s var(--ease);
+      transition-delay: calc(var(--i) * 45ms);
+      will-change: height;
+    }
+
+    .chart-bar.is-active {
+      background: var(--blue);
+    }
+
+    .chart-bar-marker {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    .chart-bar.is-active .chart-bar-marker {
+      opacity: 1;
+    }
+
+    .chart-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .chart-dash {
+      width: 10px;
+      height: 2px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .chart-guide {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 60%;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transform: translateY(50%);
+      transition: bottom 0.85s var(--ease);
+    }
+
+    .chart-tag {
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(43, 139, 242, 0.32);
+    }
+
+    .chart-guide-line {
+      flex: 1;
+      height: 0;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.96);
+      filter: drop-shadow(0 1px 1px rgba(20, 22, 28, 0.2));
+      margin-left: 3px;
+    }
+
+    .chart-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .chart-day {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: color 0.3s var(--ease), font-weight 0.3s var(--ease);
+    }
+
+    .chart-day.is-active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       DISTILL COMPARISON SECTION (IN-BETWEEN SECTION)
+       ============================================================ */
+    .distill-stage {
+      --d-bg: #EEF0F2;
+      --d-ink: #0F1115;
+      --d-body: #2A2E35;
+      --d-muted: #8B9098;
+      --d-code: #7A7F88;
+      --d-comment: #B3B8BF;
+      --d-hot: #FF5A1F;
+      --d-hot-soft: #FFE1D3;
+      --d-sans: "Inter", system-ui, sans-serif;
+      --d-serif: "Newsreader", Georgia, serif;
+      --d-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --d-cw: min(46vw, 680px);
+      --d-ch: clamp(320px, 52vh, 455px);
+      --d-gap: 4.75vw;
+      --d-top: clamp(270px, 37.5vh, 345px);
+
+      position: relative;
+      margin: 0 -6px;
+      height: clamp(720px, 100svh, 920px);
+      background: var(--d-bg);
+      color: var(--d-ink);
+      font-family: var(--d-sans);
+      overflow: hidden;
+      isolation: isolate;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .d-hero {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: 1fr 34vw;
+      gap: 4vw;
+      padding: 42px 8.9vw 0;
+      align-items: start;
+    }
+
+    .d-eyebrow {
+      font-family: var(--d-mono);
+      font-weight: 500;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--d-body);
+      line-height: 1.2;
+    }
+
+    .d-title {
+      margin: 14px 0 0;
+      font-family: var(--d-serif);
+      font-weight: 400;
+      font-variation-settings: "opsz" 72;
+      font-size: clamp(30px, 3vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--d-ink);
+    }
+
+    .d-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .d-copy {
+      margin: 0;
+      font-family: var(--d-sans);
+      font-weight: 400;
+      font-size: clamp(14px, 1.05vw, 19px);
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--d-body);
+      max-width: 34vw;
+    }
+
+    .d-cta {
+      margin-top: 20px;
+      height: 40px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--d-hot);
+      color: #ffffff;
+      font-family: var(--d-sans);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: -0.005em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), background-color 0.25s ease;
+    }
+
+    .d-cta:hover {
+      transform: translateY(-2px);
+      background: #eb4e15;
+    }
+
+    /* Belt & 3 stacked layers */
+    .d-belt {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--d-top) - 70px);
+      height: calc(var(--d-ch) + 140px);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .d-belt.is-dragging {
+      cursor: grabbing;
+    }
+
+    .d-after-layer,
+    .d-before-layer,
+    .d-fx {
+      position: absolute;
+      inset: 0;
+    }
+
+    .d-after-layer {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .d-before-layer {
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .d-fx {
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Scanner line */
+    .d-scan {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--d-top) - 14px);
+      width: 0;
+      height: calc(var(--d-ch) + 40px);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .d-scan i {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2px;
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ff7a3c 0%, #FF5A1F 12%, #FF5A1F 88%, #ff7a3c 100%);
+      box-shadow: 0 0 10px 2px rgba(255, 90, 31, .85), 0 0 34px 10px rgba(255, 90, 31, .38);
+    }
+
+    .d-scan b {
+      position: absolute;
+      left: 0;
+      top: 4%;
+      height: 92%;
+      width: 42px;
+      background: linear-gradient(90deg, rgba(255, 110, 50, .55) 0%, transparent 100%);
+      filter: blur(6px);
+    }
+
+    /* Floating retouch pass badge */
+    .d-badge {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--d-top) - 66px);
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .d-badge-label {
+      font-family: var(--d-mono);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--d-muted);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .d-pill {
+      height: 26px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: stretch;
+      box-shadow: 0 0 18px rgba(255, 90, 31, .35);
+      font-family: var(--d-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .d-pill-num {
+      background: var(--d-hot);
+      color: #ffffff;
+      padding: 0 11px 0 13px;
+      min-width: 8.6ch;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .d-pill-pct {
+      background: var(--d-hot-soft);
+      color: #D9430F;
+      font-size: 11px;
+      padding: 0 12px 0 10px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    /* Twin Before / After Photo Cards */
+    .d-card {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: var(--d-cw);
+      height: var(--d-ch);
+      border-radius: 1.6vw;
+      overflow: hidden;
+      color: #ffffff;
+      font-family: var(--d-sans);
+      container-type: inline-size;
+      will-change: transform, clip-path;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #161311;
+      box-shadow: 0 18px 44px rgba(15, 17, 21, 0.14);
+    }
+
+    .d-card-after {
+      visibility: hidden;
+    }
+
+    .ps-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Demo RAW vs Graded treatment (auto-disabled when custom beforeImg !== afterImg are supplied) */
+    .d-card-before.is-demo .ps-photo {
+      filter: grayscale(0.68) contrast(0.76) brightness(0.92) saturate(0.45);
+    }
+
+    .d-card-after.is-demo .ps-photo {
+      filter: contrast(1.18) saturate(1.38) brightness(1.04);
+    }
+
+    .ps-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, transparent 56%, rgba(12, 13, 18, 0.78) 100%);
+    }
+
+    .ps-meta {
+      position: absolute;
+      left: 3.8cqw;
+      right: 3.8cqw;
+      bottom: 3.4cqw;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2cqw;
+      pointer-events: none;
+    }
+
+    .ps-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5cqw;
+    }
+
+    .ps-state {
+      font-family: var(--d-mono);
+      font-size: 1.45cqw;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .d-card-before .ps-state {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .d-card-after .ps-state {
+      color: #FF8A5B;
+    }
+
+    .ps-title {
+      margin: 0;
+      font-family: var(--d-serif);
+      font-weight: 400;
+      font-size: 3.6cqw;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .ps-spec {
+      font-family: var(--d-mono);
+      font-size: 1.45cqw;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.84);
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ============================================================
+       SELECTED PORTFOLIO GALLERY + LIGHTBOX
+       ============================================================ */
+    .portfolio-sec {
+      padding: clamp(64px, 7vw, 104px) clamp(20px, 4vw, 48px) clamp(64px, 7vw, 100px);
+      background: var(--paper);
+    }
+
+    .portfolio-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(28px, 3.2vw, 44px);
+      flex-wrap: wrap;
+    }
+
+    .portfolio-eyebrow {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .portfolio-title {
+      font-size: clamp(32px, 3.6vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .portfolio-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #f3f4f6;
+    }
+
+    .pf-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      white-space: nowrap;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .pf-btn:hover {
+      color: var(--ink);
+    }
+
+    .pf-btn[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 17, 21, 0.08);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pf-card {
+      grid-column: span 4;
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #16181e;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      display: block;
+    }
+
+    .pf-card.is-wide {
+      grid-column: span 6;
+      aspect-ratio: 16 / 10;
+    }
+
+    .pf-card.is-hidden {
+      display: none;
+    }
+
+    .pf-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .pf-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .pf-card-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 18px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(12, 14, 18, 0.82) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .pf-card-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .pf-card-cat {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 12, 16, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(1160px, 94vw);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .lightbox-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .lightbox-cat {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .lightbox-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 78vh;
+      overflow: hidden;
+      background: #0d0f14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .pf-card,
+      .pf-card.is-wide {
+        grid-column: span 6;
+        aspect-ratio: 3 / 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pf-card,
+      .pf-card.is-wide {
+        grid-column: span 12;
+      }
+    }
+
+    /* ============================================================
+       NIGHT BAND
+       ============================================================ */
+    .night-band {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 31vw, 460px);
+      overflow: hidden;
+      background-color: #161c2e;
+      background-image:
+        linear-gradient(104deg, rgba(84, 152, 228, 0.95) 0%, rgba(145, 194, 242, 0.92) 59%, rgba(12, 16, 30, 0.96) 60%, rgba(12, 16, 30, 0.98) 100%);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .night-overlay {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      padding: clamp(24px, 3.3vw, 46px) clamp(22px, 3.6vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      background:
+        linear-gradient(125deg, rgba(10, 14, 24, 0.58) 0%, rgba(10, 14, 24, 0.22) 34%, transparent 58%),
+        linear-gradient(0deg, rgba(10, 14, 24, 0.56) 0%, transparent 44%);
+    }
+
+    .night-headline {
+      font-size: clamp(36px, 4.4vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--paper);
+      text-shadow: 0 2px 24px rgba(10, 14, 28, 0.45);
+    }
+
+    .night-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .night-copy {
+      margin: 0;
+      max-width: 34ch;
+      font-size: 16px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 16px rgba(10, 14, 28, 0.42);
+    }
+
+    .btn-white {
+      height: 52px;
+      padding: 0 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      border: 0;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .btn-white:hover {
+      background: var(--blue);
+      color: var(--paper);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(14px, 2.2vw, 28px) 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links button {
+      background: transparent;
+      border: 0;
+      padding: 2px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      transition: color 0.2s var(--ease);
+    }
+
+    .footer-links button:hover {
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       MODALS (Sign In / Contact Sales / Legal)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 22, 28, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 28px;
+      transform: translateY(14px);
+      transition: transform 0.28s var(--ease);
+      box-shadow: 0 24px 60px rgba(20, 22, 28, 0.22);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .modal-close:hover {
+      background: #f4f5f7;
+    }
+
+    .modal-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 11px 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--paper);
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .form-error {
+      color: #c62828;
+      font-size: 13px;
+      margin: 0 0 12px;
+      min-height: 18px;
+    }
+
+    .form-status {
+      padding: 14px;
+      background: #f2f7fe;
+      border: 1px solid #cce2fc;
+      color: var(--ink);
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+
+    .modal-submit {
+      width: 100%;
+      height: 48px;
+      background: var(--blue);
+      color: var(--paper);
+      border: 0;
+      border-radius: 0;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.25s var(--ease);
+    }
+
+    .modal-submit:hover {
+      background: var(--blue-hover);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 860px) {
+      .btn-primary,
+      .btn-white {
+        height: 46px;
+        padding: 0 20px;
+        font-size: 14.5px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .features-media {
+        order: -1;
+      }
+
+      .logo-cell {
+        width: 170px;
+        flex: 0 0 170px;
+      }
+
+      .night-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .distill-stage {
+        --d-cw: 84vw;
+        --d-ch: 54vw;
+        --d-gap: 7vw;
+        --d-top: 50svh;
+        height: max(680px, 92svh);
+      }
+
+      .d-hero {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 24px 20px 0;
+      }
+
+      .d-title {
+        font-size: 34px;
+      }
+
+      .d-copy {
+        font-size: 14px;
+        max-width: none;
+      }
+
+      .d-cta {
+        margin-top: 14px;
+      }
+    }
+
+    @media (max-width: 767px) and (max-height: 700px) {
+      .distill-stage {
+        --d-top: 56svh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn-primary {
+        padding: 0 15px;
+        font-size: 14px;
+      }
+
+      .proof-text {
+        font-size: 15px;
+      }
+
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 0 2px;
+      }
+
+      .feat-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .chart-card {
+        width: 66%;
+        top: 14px;
+        right: 14px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .logo-track {
+        animation: none;
+      }
+
+      .reveal-line > span,
+      .feat-reveal,
+      .avatar {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .tab-slab,
+      .tab-copy,
+      .feat-grid,
+      .chart-bar,
+      .chart-guide,
+      .statues-img,
+      .chart-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- HERO -->
+    <header class="hero" id="hero" data-testid="hero-section">
+      <canvas class="tear-canvas" id="heroCanvas" data-testid="hero-canvas" aria-label="Interactive torn cloudy sky revealing a Cloudy Pictures twilight home behind it"></canvas>
+      <div class="hero-hint" id="heroHint" aria-hidden="true">Move to tear the sky</div>
+    </header>
+
+    <main>
+      <!-- INTRO -->
+      <section class="intro" id="intro" aria-labelledby="introHeading">
+        <div class="proof-row">
+          <span class="proof-hairline left" aria-hidden="true"></span>
+          <div class="proof-inner">
+            <span class="brand-mark-wrap">
+              <img class="brand-logo-img" src="/cloudypictures-assets/logo.png" alt="Cloudy Pictures logo" />
+              <span class="brand-name-txt">Cloudy Pictures</span>
+            </span>
+            <span class="proof-sep" aria-hidden="true"></span>
+            <span class="proof-text">Real Estate Photo Post&#8209;Production</span>
+          </div>
+          <span class="proof-hairline right" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="display-serif intro-headline" id="introHeading">
+          <span class="reveal-line"><span>Real Estate Photo Editing</span></span>
+          <span class="reveal-line"><span>Crafted by Hand</span></span>
+        </h1>
+      </section>
+
+      <!-- SERVICES MARQUEE STRIP -->
+      <section class="logo-strip" id="logos" aria-label="Cloudy Pictures editing services">
+        <div class="logo-track" id="logoTrack">
+          <!-- Set 1 -->
+          <div class="logo-set">
+            <div class="logo-cell"><span class="wm-orbita">HDR Blending</span></div>
+            <div class="logo-cell"><span class="wm-quillhub">Day to Dusk</span></div>
+            <div class="logo-cell"><span class="wm-bascule">Flambient</span></div>
+            <div class="logo-cell"><span class="wm-tessera">Virtual Staging</span></div>
+            <div class="logo-cell"><span class="wm-monorow">OBJECT REMOVAL</span></div>
+            <div class="logo-cell"><span class="wm-interlock">TWILIGHT</span></div>
+            <div class="logo-cell"><span class="wm-clove">360° Panorama</span></div>
+          </div>
+          <!-- Sets 2 and 3 are cloned via JS for exact 3-copy endless scroll -->
+        </div>
+      </section>
+
+      <!-- SERVICES & TURNAROUND SHOWCASE -->
+      <section class="features" id="features" aria-labelledby="featHeading">
+        <div class="features-left">
+          <div class="tab-bar feat-reveal" id="tabBar" role="tablist" aria-label="Cloudy Pictures editing services" data-stagger="1">
+            <div class="tab-slab" id="tabSlab" aria-hidden="true"></div>
+            <div class="tab-progress-track" id="tabProgressTrack" aria-hidden="true">
+              <div class="tab-progress-fill" id="tabProgressFill"></div>
+            </div>
+            <button type="button" class="tab-btn" role="tab" id="tab-0" aria-selected="true" aria-controls="featPanel" data-tab="0">HDR &amp; Flambient</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-1" aria-selected="false" aria-controls="featPanel" data-tab="1">Day to Dusk</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="featPanel" data-tab="2">Virtual Staging</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="featPanel" data-tab="3">Exterior &amp; 360°</button>
+          </div>
+
+          <div id="featPanel" role="tabpanel" aria-labelledby="tab-0">
+            <div class="tab-copy feat-reveal" id="tabCopy" data-stagger="2">
+              <h2 class="display-serif feat-heading" id="featHeading">Balanced light in every room</h2>
+              <p class="feat-desc" id="featDesc">Multi-bracket HDR and flash-ambient blending that keeps interior walls color-true while pulling crisp blue skies and garden views through every window.</p>
+            </div>
+          </div>
+
+          <div class="feat-grid feat-reveal" id="featGrid" data-stagger="3"></div>
+        </div>
+
+        <div class="features-media feat-reveal" id="featuresMedia" data-stagger="5">
+          <img
+            class="statues-img"
+            id="statuesImg"
+            src="/cloudypictures-assets/portfolio/portfolio-1.jpg"
+            alt="Cloudy Pictures HDR retouched luxury living room with coffered ceiling"
+          />
+
+          <div class="chart-card" id="chartCard" data-testid="chart-card">
+            <div class="chart-panel">
+              <div class="chart-plot" id="chartPlot">
+                <div class="chart-guide" id="chartGuide" style="bottom: 60%;">
+                  <span class="chart-tag" id="chartTag">12h Delivery</span>
+                  <span class="chart-guide-line" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="chart-days" id="chartDays"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHOTOSHOP BEFORE / AFTER SCANNER SECTION -->
+      <section class="distill-stage" id="distill" data-testid="distill-section" aria-labelledby="distillHeading">
+        <div class="d-hero">
+          <div>
+            <div class="d-eyebrow">CLOUDY PICTURES · BEFORE &amp; AFTER</div>
+            <h2 class="d-title" id="distillHeading">Shot in RAW.<br /><em>Finished by hand.</em></h2>
+          </div>
+          <div>
+            <p class="d-copy">Drag across the scanner to inspect real edits — unedited RAW frames enter on the right and emerge HDR&#8209;blended, dusk&#8209;graded, or virtually staged on the left.</p>
+            <button type="button" class="d-cta" data-open-modal="contact">Send Test Photos</button>
+          </div>
+        </div>
+
+        <div class="d-badge" id="distillBadge" aria-live="polite">
+          <span class="d-badge-label">After &larr; Scanner &rarr; Before</span>
+          <div class="d-pill">
+            <span class="d-pill-num" id="distillNum">50% edited</span>
+            <span class="d-pill-pct" id="distillPct">Day to Dusk</span>
+          </div>
+        </div>
+
+        <div class="d-scan" aria-hidden="true">
+          <i></i>
+          <b></b>
+        </div>
+
+        <div class="d-belt" id="distillBelt" data-testid="distill-belt" aria-label="Interactive conveyor belt comparing Before RAW images on the right to After Cloudy Pictures edited images on the left">
+          <div class="d-after-layer" id="distillAfter"></div>
+          <div class="d-before-layer" id="distillBefore"></div>
+          <canvas class="d-fx" id="distillFx" data-testid="distill-fx" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- SELECTED PORTFOLIO GALLERY -->
+      <section class="portfolio-sec" id="portfolio" data-testid="portfolio-section" aria-labelledby="portfolioHeading">
+        <div class="portfolio-head">
+          <div>
+            <div class="portfolio-eyebrow">SELECTED PORTFOLIO</div>
+            <h2 class="display-serif portfolio-title" id="portfolioHeading">Listing&#8209;ready galleries</h2>
+          </div>
+          <div class="portfolio-filters" role="group" aria-label="Filter portfolio by editing style">
+            <button type="button" class="pf-btn" data-filter="all" aria-pressed="true">All Work</button>
+            <button type="button" class="pf-btn" data-filter="interior" aria-pressed="false">Interior &amp; HDR</button>
+            <button type="button" class="pf-btn" data-filter="dusk" aria-pressed="false">Twilight &amp; Dusk</button>
+            <button type="button" class="pf-btn" data-filter="exterior" aria-pressed="false">Exterior &amp; Staging</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <button type="button" class="pf-card is-wide" data-cat="dusk" data-title="Emerald Pool Villa" data-service="Twilight &amp; Lighting" data-src="/cloudypictures-assets/portfolio/portfolio-6.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-6.jpg" alt="Modern twilight luxury villa with illuminated emerald pool" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Emerald Pool Villa</span>
+              <span class="pf-card-cat">Twilight</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card is-wide" data-cat="exterior" data-title="Coastal Modern Residence" data-service="Exterior HDR &amp; Sky Pull" data-src="/cloudypictures-assets/portfolio/portfolio-8.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-8.jpg" alt="White modern coastal home under vivid blue sky" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Coastal Modern Residence</span>
+              <span class="pf-card-cat">Exterior HDR</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="interior" data-title="Bay View Penthouse" data-service="HDR Window Pull" data-src="/cloudypictures-assets/portfolio/portfolio-9.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-9.jpg" alt="Panoramic waterfront living room with bright skyline views" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Bay View Penthouse</span>
+              <span class="pf-card-cat">HDR Blend</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="interior" data-title="Open Dining &amp; Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/slide/slide-2.jpg">
+            <img src="/cloudypictures-assets/slide/slide-2.jpg" alt="Warm timber dining and living room interior retouch" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Open Dining &amp; Lounge</span>
+              <span class="pf-card-cat">Flambient</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Brick Estate &amp; Pool" data-service="Exterior HDR &amp; Lawn" data-src="/cloudypictures-assets/portfolio/portfolio-7.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-7.jpg" alt="Classic brick estate with turquoise swimming pool and manicured hedges" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Brick Estate &amp; Pool</span>
+              <span class="pf-card-cat">Exterior HDR</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="dusk" data-title="Sunset Courtyard Villa" data-service="Day to Dusk" data-src="/cloudypictures-assets/portfolio/portfolio-3.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-3.jpg" alt="Poolside villa converted from overcast day to purple twilight dusk" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Sunset Courtyard Villa</span>
+              <span class="pf-card-cat">Day to Dusk</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Crimson Porch Colonial" data-service="Sky Replacement &amp; Color" data-src="/cloudypictures-assets/slide/slide-3.jpg">
+            <img src="/cloudypictures-assets/slide/slide-3.jpg" alt="Red two-story suburban home with clear blue sky replacement" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Crimson Porch Colonial</span>
+              <span class="pf-card-cat">Sky &amp; Curb</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="interior" data-title="Coffered Living Suite" data-service="Still Image Retouch" data-src="/cloudypictures-assets/portfolio/portfolio-1.jpg">
+            <img src="/cloudypictures-assets/portfolio/portfolio-1.jpg" alt="Bright luxury living room with coffered ceiling and fireplace" loading="lazy" />
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Coffered Living Suite</span>
+              <span class="pf-card-cat">Still Retouch</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- DAY TO DUSK INTERACTIVE TEAR BAND -->
+      <section class="night-band" id="night" data-testid="night-band" aria-labelledby="nightHeading">
+        <canvas class="tear-canvas" id="nightCanvas" data-testid="night-canvas" aria-label="Interactive torn overcast daytime villa revealing a glowing twilight Dusk edit underneath"></canvas>
+        <div class="night-overlay">
+          <h2 class="display-serif night-headline" id="nightHeading">
+            <span class="reveal-line"><span>Day to Dusk,</span></span>
+            <span class="reveal-line"><span>Seamless</span></span>
+          </h2>
+          <div class="night-bottom">
+            <p class="night-copy">Move across the sky to tear overcast daylight into twilight. 12–24 hour delivery for real estate photographers worldwide.</p>
+            <button type="button" class="btn-white" data-open-modal="contact">Get a Free Trial Edit</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span class="brand-mark-wrap">
+        <img class="brand-logo-img" src="/cloudypictures-assets/logo.png" alt="Cloudy Pictures" style="height: 18px;" />
+        <span>© 2026 Cloudy Pictures · Tamilnadu, India</span>
+      </span>
+      <div class="footer-links">
+        <a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+918122772142">+91 81227 72142</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-open-modal="contact">Book Edit</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-open-modal="privacy">Privacy</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-open-modal="terms">Terms</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <div class="lightbox-meta">
+          <h3 class="lightbox-title" id="lightboxTitle">Portfolio Preview</h3>
+          <span class="lightbox-cat" id="lightboxCat">Real Estate Retouch</span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DIALOG -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Book a Retouch</h2>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         CLOUDY PICTURES ASSETS & SERVICES DATA
+         ============================================================ */
+      const ASSETS = {
+        skyFull: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88',
+        skySmall: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70',
+        heroHome: '/cloudypictures-assets/slide/slide-1.jpg',
+        duskDayVilla: '/cloudypictures-assets/generated/before-twilight-villa.jpg',
+        duskNightVilla: '/cloudypictures-assets/portfolio/portfolio-6.jpg'
+      };
+
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const FEATURE_TABS = [
+        {
+          name: 'HDR & Flambient',
+          heading: 'Balanced light in every room',
+          paragraph: 'Multi-bracket HDR and flash-ambient blending that keeps interior walls color-true while pulling crisp blue skies and garden views through every window.',
+          image: '/cloudypictures-assets/portfolio/portfolio-1.jpg',
+          imageAlt: 'Cloudy Pictures HDR retouched luxury living room with coffered ceiling',
+          items: [
+            { label: 'HDR Blending', icon: 'insights', desc: 'Hand-masked multi-exposure merges with zero haloing' },
+            { label: 'Window Pulls', icon: 'dashboards', desc: 'Crisp exterior views retained through every glass pane' },
+            { label: 'White Balance', icon: 'performance', desc: 'True-to-life whites, warm wood tones, zero color cast' },
+            { label: 'Vertical Alignment', icon: 'cohorts', desc: 'Lens distortion corrected with razor-straight verticals' }
+          ],
+          tag: '12h Delivery',
+          bars: [42, 68, 86, 100, 82, 64, 58],
+          activeDay: 3,
+          guideHeight: 62
+        },
+        {
+          name: 'Day to Dusk',
+          heading: 'Turn grey skies into golden hour',
+          paragraph: 'Overcast afternoon exteriors transformed into glowing twilight listings with realistic sky gradients, warm window illumination, and pool reflections.',
+          image: '/cloudypictures-assets/slide/slide-1.jpg',
+          imageAlt: 'Twilight luxury home edited by Cloudy Pictures with warm window glow',
+          items: [
+            { label: 'Twilight Skies', icon: 'forecasts', desc: 'Natural sunset gradients matched to horizon light' },
+            { label: 'Window Glow', icon: 'reminders', desc: 'Warm interior lamp light painted across every room' },
+            { label: 'Pool Reflections', icon: 'winrates', desc: 'Dusk sky and underwater lights reflected accurately' },
+            { label: 'Fixture Turn-On', icon: 'engagement', desc: 'Exterior sconces, path lamps and lanterns illuminated' }
+          ],
+          tag: 'Dusk Orders',
+          bars: [36, 54, 72, 78, 96, 48, 34],
+          activeDay: 4,
+          guideHeight: 44
+        },
+        {
+          name: 'Virtual Staging',
+          heading: 'Furnish vacant spaces cleanly',
+          paragraph: 'Photorealistic architectural furniture, rugs, and lighting matched to floor perspective and shadows — plus seamless decluttering for occupied homes.',
+          image: '/cloudypictures-assets/portfolio/portfolio-9.jpg',
+          imageAlt: 'Waterfront penthouse living room furnished and HDR-retouched by Cloudy Pictures',
+          items: [
+            { label: 'Empty to Staged', icon: 'sequences', desc: 'Modern, coastal or luxury layouts matched to room scale' },
+            { label: 'Item Removal', icon: 'handoffs', desc: 'Bins, cords, vehicles and personal clutter erased cleanly' },
+            { label: 'Shadow Matching', icon: 'routing', desc: 'Soft contact shadows aligned to existing window light' },
+            { label: '24h Revisions', icon: 'satisfaction', desc: 'Fast style adjustments until the listing agent approves' }
+          ],
+          tag: 'Staged Rooms',
+          bars: [32, 48, 64, 90, 74, 86, 62],
+          activeDay: 3,
+          guideHeight: 52
+        },
+        {
+          name: 'Exterior & 360°',
+          heading: 'Curb appeal and virtual tours',
+          paragraph: 'Blue-sky swaps, lush lawn recovery, driveway cleanup, and nadir-patched 360° equirectangular panoramas delivered ready for MLS upload.',
+          image: '/cloudypictures-assets/portfolio/portfolio-7.jpg',
+          imageAlt: 'Brick luxury estate with turquoise pool and manicured hedges edited by Cloudy Pictures',
+          items: [
+            { label: 'Sky Replacement', icon: 'calendar', desc: 'Overcast skies replaced with balanced sunlit clouds' },
+            { label: 'Grass & Pool', icon: 'inbox', desc: 'Patchy lawns greened and pool water brightened naturally' },
+            { label: '360° Stitching', icon: 'telephony', desc: 'Tripod removal, seam cleanup and HDR 360° balancing' },
+            { label: 'MLS Ready', icon: 'billing', desc: 'Calibrated sRGB exports sized for web and print brochures' }
+          ],
+          tag: 'Galleries',
+          bars: [56, 94, 70, 62, 80, 44, 48],
+          activeDay: 1,
+          guideHeight: 36
+        }
+      ];
+
+      const ICONS = {
+        insights: '<path d="M10 2.5a5 5 0 0 1 3 9v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-2a5 5 0 0 1 3-9Z"/><path d="M8 17h4"/>',
+        engagement: '<path d="M3.5 10a6.5 6.5 0 1 1 2.2 4.8L3 16l.8-2.9A6.5 6.5 0 0 1 3.5 10Z"/><path d="M7.5 10h5"/>',
+        performance: '<path d="M3.5 15.5 8 11l3 2.8 5.5-6.8"/><path d="M13 7h3.5v3.5"/>',
+        satisfaction: '<circle cx="10" cy="10" r="7"/><path d="M7.2 11.4a3.2 3.2 0 0 0 5.6 0"/><circle cx="7.8" cy="8.4" r=".7" fill="currentColor"/><circle cx="12.2" cy="8.4" r=".7" fill="currentColor"/>',
+        sequences: '<rect x="3" y="4" width="4.5" height="4.5"/><rect x="12.5" y="4" width="4.5" height="4.5"/><rect x="12.5" y="12" width="4.5" height="4.5"/><path d="M7.5 6.25h5M5.25 8.5v5.75h7.25"/>',
+        reminders: '<circle cx="10" cy="10.5" r="6.5"/><path d="M10 7v3.8l2.6 1.5M7.5 2.5h5"/>',
+        routing: '<circle cx="4.5" cy="5.5" r="2"/><circle cx="15.5" cy="5.5" r="2"/><circle cx="15.5" cy="14.5" r="2"/><path d="M6.5 5.5h7M6.2 6.8l7.5 6.5"/>',
+        handoffs: '<path d="M3.5 7h11l-2.5-2.5M16.5 13h-11l2.5 2.5"/>',
+        forecasts: '<path d="M3 16.5h14M5 13l3.5-3.5 3 2.5L16 6.5"/>',
+        dashboards: '<rect x="3" y="3.5" width="6" height="6"/><rect x="11" y="3.5" width="6" height="4"/><rect x="11" y="9.5" width="6" height="7"/><rect x="3" y="11.5" width="6" height="5"/>',
+        winrates: '<circle cx="10" cy="10" r="6.8"/><path d="M10 3.2V10l4.8 4.8"/>',
+        cohorts: '<rect x="3" y="4" width="14" height="12"/><path d="M3 8h14M3 12h14M7.7 4v12M12.3 4v12"/>',
+        calendar: '<rect x="3" y="4.5" width="14" height="12.5"/><path d="M3 8.5h14M6.5 2.5v3M13.5 2.5v3"/>',
+        inbox: '<rect x="3" y="4.5" width="14" height="11"/><path d="m3.5 5 6.5 5.2L16.5 5"/>',
+        telephony: '<path d="M5.2 3.5h2.6l1.2 3.2-1.8 1.4a9.2 9.2 0 0 0 4.7 4.7l1.4-1.8 3.2 1.2v2.6a1.5 1.5 0 0 1-1.6 1.5C8.5 16 4 11.5 3.7 5.1A1.5 1.5 0 0 1 5.2 3.5Z"/>',
+        billing: '<rect x="3" y="5" width="14" height="10"/><path d="M3 8.5h14M6 12h3.5"/>'
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ============================================================
+         SERVICES MARQUEE: THREE IDENTICAL COPIES
+         ============================================================ */
+      const logoTrack = document.getElementById('logoTrack');
+      const firstSet = logoTrack.querySelector('.logo-set');
+      for (let i = 0; i < 2; i++) {
+        const clone = firstSet.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        logoTrack.appendChild(clone);
+      }
+
+      /* ============================================================
+         MODALS & FULLSCREEN PORTFOLIO LIGHTBOX
+         ============================================================ */
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalClose = document.getElementById('modalClose');
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCat = document.getElementById('lightboxCat');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      function openLightbox(src, title, service, alt) {
+        if (!lightbox) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || title;
+        lightboxTitle.textContent = title;
+        lightboxCat.textContent = service;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        if (lightboxClose) setTimeout(function () { lightboxClose.focus(); }, 40);
+      }
+
+      function openModal(type) {
+        if (type === 'contact') {
+          modalTitle.textContent = 'Send Test Photos';
+          modalBody.innerHTML =
+            '<p class="modal-sub">Share your shoot details or a link to sample RAW files. Our Tamilnadu retouching desk delivers test edits within 12–24 hours — or email <strong>info@cloudypictures.com</strong> / call <strong>+91 81227 72142</strong>.</p>' +
+            '<form id="modalForm" novalidate>' +
+              '<div class="field"><label for="csName">Your name or studio</label><input id="csName" name="name" type="text" placeholder="Alex Mercer Photography" required /></div>' +
+              '<div class="field"><label for="csEmail">Email address</label><input id="csEmail" name="email" type="email" placeholder="alex@studio.com" required /></div>' +
+              '<div class="field"><label for="csService">Editing needed</label><input id="csService" name="service" type="text" placeholder="HDR Blending, Day to Dusk, Virtual Staging" /></div>' +
+              '<p class="form-error" id="formError" role="alert"></p>' +
+              '<button type="submit" class="modal-submit">Request Free Trial Edit</button>' +
+            '</form>';
+          wireForm('contact');
+        } else if (type === 'privacy') {
+          modalTitle.textContent = 'Privacy';
+          modalBody.innerHTML = '<p class="modal-sub">Cloudy Pictures treats every client RAW bracket, finished listing gallery, and contact detail as strictly confidential. Uploaded property imagery is used solely to fulfill your retouching orders and is never shared with third parties.</p>';
+        } else if (type === 'terms') {
+          modalTitle.textContent = 'Terms';
+          modalBody.innerHTML = '<p class="modal-sub">Standard HDR, Flambient, Day-to-Dusk, and Object Removal orders are delivered within 12–24 hours. Clients retain 100% copyright over all original and retouched images, with complimentary revision rounds included.</p>';
+        }
+
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        const firstInput = modalBody.querySelector('input');
+        if (firstInput) setTimeout(function () { firstInput.focus(); }, 60);
+      }
+
+      function wireForm(kind) {
+        const form = document.getElementById('modalForm');
+        const err = document.getElementById('formError');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = (form.email.value || '').trim();
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          if (kind === 'contact') {
+            const name = (form.name.value || '').trim();
+            if (!name) {
+              err.textContent = 'Please enter your name or studio.';
+              return;
+            }
+            if (!emailOk) {
+              err.textContent = 'Please enter a valid email address.';
+              return;
+            }
+            modalBody.innerHTML =
+              '<div class="form-status"><strong>Trial request received.</strong> Our Cloudy Pictures editors will email upload instructions to ' +
+              escapeHtml(email) + ' shortly.</div>';
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeLightbox();
+        }
+      });
+
+      /* ============================================================
+         SELECTED PORTFOLIO FILTERS & LIGHTBOX TRIGGERS
+         ============================================================ */
+      const filterBtns = Array.from(document.querySelectorAll('.pf-btn[data-filter]'));
+      const portfolioCards = Array.from(document.querySelectorAll('.pf-card'));
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          portfolioCards.forEach(function (card) {
+            const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      portfolioCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const img = card.querySelector('img');
+          openLightbox(
+            card.getAttribute('data-src') || (img ? img.src : ''),
+            card.getAttribute('data-title') || 'Cloudy Pictures',
+            card.getAttribute('data-service') || 'Real Estate Retouch',
+            img ? img.alt : ''
+          );
+        });
+      });
+
+      /* ============================================================
+         SERVICES TABS, AUTO-ADVANCE & GLASS CHART CARD
+         ============================================================ */
+      const tabBar = document.getElementById('tabBar');
+      const tabSlab = document.getElementById('tabSlab');
+      const tabProgressTrack = document.getElementById('tabProgressTrack');
+      const tabProgressFill = document.getElementById('tabProgressFill');
+      const tabButtons = Array.from(tabBar.querySelectorAll('.tab-btn'));
+      const tabCopy = document.getElementById('tabCopy');
+      const featPanel = document.getElementById('featPanel');
+      const featHeading = document.getElementById('featHeading');
+      const featDesc = document.getElementById('featDesc');
+      const featGrid = document.getElementById('featGrid');
+      const chartPlot = document.getElementById('chartPlot');
+      const chartGuide = document.getElementById('chartGuide');
+      const chartTag = document.getElementById('chartTag');
+      const chartDays = document.getElementById('chartDays');
+      const featuresMedia = document.getElementById('featuresMedia');
+      const statuesImg = document.getElementById('statuesImg');
+      const chartCard = document.getElementById('chartCard');
+
+      // Build chart bars & day labels once
+      const barEls = [];
+      const dayEls = [];
+      DAYS.forEach(function (day, i) {
+        const wrap = document.createElement('div');
+        wrap.className = 'chart-bar-wrap';
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.style.setProperty('--i', String(i));
+        bar.innerHTML = '<div class="chart-bar-marker" aria-hidden="true"><span class="chart-dot"></span><span class="chart-dash"></span></div>';
+        wrap.appendChild(bar);
+        chartPlot.appendChild(wrap);
+        barEls.push(bar);
+
+        const d = document.createElement('span');
+        d.className = 'chart-day';
+        d.textContent = day;
+        chartDays.appendChild(d);
+        dayEls.push(d);
+      });
+
+      let activeTab = 0;
+      let autoAdvance = !reducedMotion;
+      let tabBarHovered = false;
+      let tabElapsed = 0;
+      let tabSwapTimer = null;
+      let lastTabTick = performance.now();
+      const TAB_DURATION = 4600;
+
+      function renderFeatureItems(items) {
+        featGrid.innerHTML = items.map(function (item) {
+          const paths = ICONS[item.icon] || ICONS.insights;
+          return (
+            '<div class="feat-item">' +
+              '<svg class="feat-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                paths +
+              '</svg>' +
+              '<h3 class="feat-item-title">' + item.label + '</h3>' +
+              '<p class="feat-item-sub">' + item.desc + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function applyChart(tab) {
+        chartTag.textContent = tab.tag;
+        chartGuide.style.bottom = tab.guideHeight + '%';
+        tab.bars.forEach(function (pct, idx) {
+          barEls[idx].style.height = pct + '%';
+          barEls[idx].classList.toggle('is-active', idx === tab.activeDay);
+          dayEls[idx].classList.toggle('is-active', idx === tab.activeDay);
+        });
+      }
+
+      function setActiveTab(index, animateSwap) {
+        activeTab = index;
+        const tab = FEATURE_TABS[index];
+
+        tabButtons.forEach(function (btn, i) {
+          btn.setAttribute('aria-selected', String(i === index));
+        });
+        featPanel.setAttribute('aria-labelledby', 'tab-' + index);
+
+        tabSlab.style.transform = 'translateX(' + (index * 100) + '%)';
+        tabProgressTrack.style.transform = 'translateX(' + (index * 100) + '%)';
+
+        applyChart(tab);
+        if (statuesImg && tab.image) {
+          if (statuesImg.getAttribute('src') !== tab.image) {
+            statuesImg.src = tab.image;
+          }
+          statuesImg.alt = tab.imageAlt || tab.heading;
+        }
+
+        if (!animateSwap || reducedMotion) {
+          featHeading.textContent = tab.heading;
+          featDesc.textContent = tab.paragraph;
+          renderFeatureItems(tab.items);
+          return;
+        }
+
+        clearTimeout(tabSwapTimer);
+        tabCopy.classList.add('is-swapping');
+        featGrid.classList.add('is-swapping');
+
+        tabSwapTimer = setTimeout(function () {
+          featHeading.textContent = tab.heading;
+          featDesc.textContent = tab.paragraph;
+          renderFeatureItems(tab.items);
+          requestAnimationFrame(function () {
+            tabCopy.classList.remove('is-swapping');
+            featGrid.classList.remove('is-swapping');
+          });
+        }, 220);
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = Number(btn.getAttribute('data-tab'));
+          autoAdvance = false;
+          tabProgressTrack.style.opacity = '0';
+          if (idx !== activeTab) {
+            setActiveTab(idx, true);
+          }
+        });
+      });
+
+      tabBar.addEventListener('mouseenter', function () { tabBarHovered = true; });
+      tabBar.addEventListener('mouseleave', function () { tabBarHovered = false; });
+
+      // Initialize tab 0
+      setActiveTab(0, false);
+      if (!autoAdvance) {
+        tabProgressTrack.style.opacity = '0';
+      }
+
+      let featuresInView = false;
+      function tickTabProgress(now) {
+        const dt = Math.min(now - lastTabTick, 100);
+        lastTabTick = now;
+        if (autoAdvance) {
+          if (featuresInView && !tabBarHovered) {
+            tabElapsed += dt;
+            if (tabElapsed >= TAB_DURATION) {
+              tabElapsed = 0;
+              setActiveTab((activeTab + 1) % FEATURE_TABS.length, true);
+            }
+          }
+          tabProgressFill.style.transform = 'scaleX(' + Math.min(1, tabElapsed / TAB_DURATION) + ')';
+          requestAnimationFrame(tickTabProgress);
+        }
+      }
+      if (autoAdvance) {
+        requestAnimationFrame(tickTabProgress);
+      }
+
+      /* ============================================================
+         FEATURES MEDIA POINTER PARALLAX & 3D TILT
+         ============================================================ */
+      if (!reducedMotion && featuresMedia) {
+        featuresMedia.addEventListener('pointermove', function (e) {
+          const r = featuresMedia.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+
+          statuesImg.style.transform = 'translate3d(' + (-nx * 10).toFixed(2) + 'px, ' + (-ny * 10).toFixed(2) + 'px, 0)';
+          const rotY = (nx * 4.5).toFixed(2);
+          const rotX = (-ny * 4.5).toFixed(2);
+          chartCard.style.transform =
+            'perspective(760px) translate3d(' + (nx * 14).toFixed(2) + 'px, ' + (ny * 14).toFixed(2) + 'px, 0) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+        });
+
+        featuresMedia.addEventListener('pointerleave', function () {
+          statuesImg.style.transform = 'translate3d(0, 0, 0)';
+          chartCard.style.transform = 'perspective(760px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* ============================================================
+         PHOTOSHOP BEFORE (RIGHT) / AFTER (LEFT) SCANNER & DISSOLVE
+         ============================================================ */
+      (function initDistill() {
+        const stage = document.getElementById('distill');
+        const belt = document.getElementById('distillBelt');
+        const afterWrap = document.getElementById('distillAfter');
+        const beforeWrap = document.getElementById('distillBefore');
+        const fxCanvas = document.getElementById('distillFx');
+        const numEl = document.getElementById('distillNum');
+        const pctEl = document.getElementById('distillPct');
+        if (!stage || !belt || !fxCanvas || !afterWrap || !beforeWrap) return;
+
+        const ctx = fxCanvas.getContext('2d');
+        const PALETTE = ['#FF4A12', '#FF5A1F', '#FF6B2C', '#FF8A3D', '#FFB06A', '#FFD9B5', '#FFF3E6'];
+
+        /* ------------------------------------------------------------
+           CLOUDY PICTURES REAL BEFORE (RIGHT) / AFTER (LEFT) PAIRS
+           ------------------------------------------------------------ */
+        const PHOTOSHOP_PAIRS = [
+          {
+            id: 'hdr-living',
+            title: 'Classic Living Suite',
+            category: 'HDR Blending',
+            beforeSpec: 'RAW · Flat Exposure',
+            afterSpec: 'HDR · Window & Color',
+            beforeImg: '/cloudypictures-assets/before-1.jpeg',
+            afterImg: '/cloudypictures-assets/after-1.jpeg'
+          },
+          {
+            id: 'day-to-dusk',
+            title: 'Poolside Twilight',
+            category: 'Day to Dusk',
+            beforeSpec: 'Overcast · 2:15 PM',
+            afterSpec: 'Twilight · Window Glow',
+            beforeImg: '/cloudypictures-assets/generated/before-day-to-dusk.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-3.jpg'
+          },
+          {
+            id: 'virtual-staging',
+            title: 'Sunlit Lounge Staging',
+            category: 'Virtual Staging',
+            beforeSpec: 'Vacant · Unfurnished',
+            afterSpec: 'Staged · Full Suite',
+            beforeImg: '/cloudypictures-assets/generated/before-virtual-staging.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-4.jpg'
+          },
+          {
+            id: 'object-removal',
+            title: 'Clutter-Free Living',
+            category: 'Object Removal',
+            beforeSpec: 'Occupied · Cluttered',
+            afterSpec: 'Clean · Decluttered',
+            beforeImg: '/cloudypictures-assets/generated/before-object-removal.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-2.jpg'
+          },
+          {
+            id: 'flambient',
+            title: 'Master Sitting Room',
+            category: 'Flambient Retouch',
+            beforeSpec: 'RAW · Color Cast',
+            afterSpec: 'Flambient · Balanced',
+            beforeImg: '/cloudypictures-assets/generated/before-flambient.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-5.jpg'
+          },
+          {
+            id: 'hdr-kitchen',
+            title: 'Kitchen & Hearth',
+            category: 'HDR Blending',
+            beforeSpec: 'RAW · Blown Windows',
+            afterSpec: 'HDR · Window Pull',
+            beforeImg: '/cloudypictures-assets/before-2.jpeg',
+            afterImg: '/cloudypictures-assets/after-2.jpeg'
+          }
+        ];
+
+        // Build twin BEFORE (right of scanner) & AFTER (left of scanner) photo cards
+        const beforeEls = [];
+        const afterEls = [];
+        PHOTOSHOP_PAIRS.forEach(function (item, idx) {
+          const isDemo = item.beforeImg === item.afterImg;
+          const demoCls = isDemo ? ' is-demo' : '';
+          const num = String(idx + 1).padStart(2, '0');
+
+          const beforeCard = document.createElement('div');
+          beforeCard.className = 'd-card d-card-before' + demoCls;
+          beforeCard.setAttribute('data-pair-id', item.id);
+          beforeCard.innerHTML =
+            '<img class="ps-photo" src="' + item.beforeImg + '" alt="' + item.title + ' — Before edit" loading="eager" decoding="async" />' +
+            '<div class="ps-veil"></div>' +
+            '<div class="ps-meta">' +
+              '<div class="ps-meta-col">' +
+                '<span class="ps-state">Before &middot; RAW</span>' +
+                '<h3 class="ps-title">' + num + ' &middot; ' + item.title + '</h3>' +
+              '</div>' +
+              '<span class="ps-spec">' + item.beforeSpec + '</span>' +
+            '</div>';
+          beforeWrap.appendChild(beforeCard);
+          beforeEls.push(beforeCard);
+
+          const afterCard = document.createElement('div');
+          afterCard.className = 'd-card d-card-after' + demoCls;
+          afterCard.setAttribute('data-pair-id', item.id);
+          afterCard.innerHTML =
+            '<img class="ps-photo" src="' + item.afterImg + '" alt="' + item.title + ' — After Cloudy Pictures edit" loading="eager" decoding="async" />' +
+            '<div class="ps-veil"></div>' +
+            '<div class="ps-meta">' +
+              '<div class="ps-meta-col">' +
+                '<span class="ps-state">After &middot; Edited</span>' +
+                '<h3 class="ps-title">' + num + ' &middot; ' + item.title + '</h3>' +
+              '</div>' +
+              '<span class="ps-spec">' + item.afterSpec + '</span>' +
+            '</div>';
+          afterWrap.appendChild(afterCard);
+          afterEls.push(afterCard);
+        });
+
+        function hash32(a, b, c) {
+          let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 2147483647)) | 0;
+          h = Math.imul(h ^ (h >>> 13), 1274126177) | 0;
+          return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+        }
+
+        function mod(n, m) {
+          return ((n % m) + m) % m;
+        }
+
+        let W = 1440;
+        let beltH = 560;
+        let cw = 662;
+        let ch = 421;
+        let gap = 68;
+        let span = cw + gap;
+        let period = span * PHOTOSHOP_PAIRS.length;
+        let Lx = W / 2;
+        let dpr = 1;
+
+        let off = 0;
+        let vel = 0;
+        let hover = 0;
+        let hovering = false;
+        let dragging = false;
+        let dragLastX = 0;
+        let dragLastT = 0;
+        let activeCrossIdx = -1;
+        let shownPct = 50;
+        let inView = false;
+        let initialized = false;
+        let lastFrameTs = performance.now();
+
+        const sparks = [];
+
+        function measure() {
+          W = stage.clientWidth || window.innerWidth;
+          Lx = W / 2;
+          const rect = beforeEls[0].getBoundingClientRect();
+          cw = rect.width || W * 0.46;
+          ch = rect.height || window.innerHeight * 0.52;
+          const beltRect = belt.getBoundingClientRect();
+          beltH = beltRect.height || ch + 140;
+          gap = W <= 767 ? W * 0.07 : W * 0.0475;
+          span = cw + gap;
+          period = span * PHOTOSHOP_PAIRS.length;
+
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const targetW = Math.max(1, Math.round(W * dpr));
+          const targetH = Math.max(1, Math.round(beltH * dpr));
+          if (fxCanvas.width !== targetW || fxCanvas.height !== targetH) {
+            fxCanvas.width = targetW;
+            fxCanvas.height = targetH;
+          }
+          if (!initialized) {
+            // Start with Card 02 (Day to Dusk) straddling the center scanner line (50% After left / 50% Before right)
+            off = Lx - 0.50 * cw - span;
+            vel = reducedMotion ? 0 : -0.075 * W;
+            initialized = true;
+          }
+        }
+
+        // Pointer / drag / wheel interactions
+        belt.addEventListener('pointerenter', function () { hovering = true; });
+        belt.addEventListener('pointerleave', function () { hovering = false; });
+
+        belt.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          belt.classList.add('is-dragging');
+          dragLastX = e.clientX;
+          dragLastT = performance.now();
+          vel = 0;
+          if (belt.setPointerCapture) {
+            try { belt.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          const now = performance.now();
+          const dx = e.clientX - dragLastX;
+          const dtMs = Math.max(8, now - dragLastT);
+          off += dx;
+          vel = (dx / dtMs) * 1000 * 0.8 + vel * 0.2;
+          dragLastX = e.clientX;
+          dragLastT = now;
+          if (reducedMotion) renderStep(now, 0.016);
+        });
+
+        function endDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          belt.classList.remove('is-dragging');
+          if (belt.releasePointerCapture) {
+            try { belt.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        belt.addEventListener('wheel', function (e) {
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            vel += -e.deltaX * 6;
+            if (reducedMotion) {
+              off += -e.deltaX;
+              renderStep(performance.now(), 0.016);
+            }
+          }
+        }, { passive: false });
+
+        function drawFx(xs, t, dt) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, beltH);
+
+          const cardTop = 70;
+          const R = 0.28 * cw;
+          const rows = Math.ceil(ch / 3);
+          const twinkleBucket = Math.floor(t * 9) + 97;
+
+          for (let i = 0; i < PHOTOSHOP_PAIRS.length; i++) {
+            const x = xs[i];
+            const cut = Math.max(0, Math.min(cw, Lx - x));
+            const rightEdge = x + cw;
+            if (cut <= 0 || rightEdge <= Lx) continue;
+
+            // 1. Haze spilling onto the BEFORE (right) half being scanned
+            const hazeW = Math.min(140, rightEdge - Lx);
+            if (hazeW > 0) {
+              const grad = ctx.createLinearGradient(Lx, 0, Lx + 140, 0);
+              grad.addColorStop(0, 'rgba(255, 96, 40, .42)');
+              grad.addColorStop(1, 'rgba(255, 96, 40, 0)');
+              ctx.fillStyle = grad;
+              ctx.fillRect(Lx, cardTop, hazeW, ch);
+            }
+
+            // 2. Dithered orange/white-hot dissolve pixels locked to card surface
+            const gxStart = Math.max(0, Math.floor((Lx - x) / 3));
+            const gxEnd = Math.min(Math.floor(cw / 3), Math.ceil((Lx + R - x) / 3));
+
+            for (let gx = gxStart; gx <= gxEnd; gx++) {
+              const sx = x + gx * 3;
+              const d = sx - Lx;
+              if (d < 0 || d > R) continue;
+              const p = Math.pow(1 - d / R, 1.7);
+
+              for (let row = -5; row <= rows + 5; row++) {
+                let threshold;
+                if (row >= 0 && row < rows) {
+                  threshold = p * 0.92;
+                } else {
+                  const outDist = row < 0 ? -row : (row - rows + 1);
+                  threshold = p * 0.16 * Math.max(0, 1 - outDist / 5);
+                }
+
+                const h1 = hash32(gx, row, i);
+                if (h1 >= threshold) continue;
+                if (!reducedMotion && hash32(gx, row, twinkleBucket) < 0.22) continue;
+
+                const h2 = hash32(row, gx, i + 31);
+                let colIdx;
+                if (d < 10) {
+                  colIdx = 4 + Math.floor(h2 * 3);
+                } else {
+                  colIdx = Math.floor(h2 * h2 * 7);
+                }
+                const sz = 1.1 + h2 * 1.7;
+                const jx = reducedMotion ? 0 : (h1 - 0.5) * 1.6;
+                const jy = reducedMotion ? 0 : (h2 - 0.5) * 1.6;
+
+                ctx.fillStyle = PALETTE[colIdx];
+                ctx.fillRect(sx + jx, cardTop + row * 3 + jy, sz, sz);
+              }
+            }
+
+            // 3. Free drifting ember sparks
+            if (!reducedMotion) {
+              for (let s = 0; s < 3; s++) {
+                if (Math.random() < 0.7 && sparks.length < 180) {
+                  sparks.push({
+                    x: Lx + Math.random() * 30,
+                    y: cardTop - 10 + Math.random() * (ch + 20),
+                    vx: (-30 + Math.random() * 70) + vel * 0.6,
+                    vy: -25 + Math.random() * 50,
+                    sz: 0.8 + Math.random() * 1.8,
+                    col: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+                    life: 0.3 + Math.random() * 0.8
+                  });
+                }
+              }
+            }
+          }
+
+          // Update & draw sparks
+          if (!reducedMotion) {
+            for (let k = sparks.length - 1; k >= 0; k--) {
+              const sp = sparks[k];
+              sp.life -= dt;
+              if (sp.life <= 0) {
+                sparks.splice(k, 1);
+                continue;
+              }
+              sp.x += sp.vx * dt;
+              sp.y += sp.vy * dt;
+              ctx.globalAlpha = Math.min(1, sp.life * 2.2);
+              ctx.fillStyle = sp.col;
+              ctx.fillRect(sp.x, sp.y, sp.sz, sp.sz);
+            }
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        function renderStep(now, dt) {
+          const autoSpeed = reducedMotion ? 0 : -0.075 * W;
+          const hoverRate = 4 * dt;
+          hover = hovering ? Math.min(1, hover + hoverRate) : Math.max(0, hover - hoverRate);
+          const targetVel = autoSpeed * (1 - 0.65 * hover);
+
+          if (!dragging) {
+            vel += (targetVel - vel) * (1 - Math.exp(-2.2 * dt));
+            off += vel * dt;
+          }
+
+          const xs = new Array(PHOTOSHOP_PAIRS.length);
+          let crossingIdx = -1;
+          let crossingProg = 0;
+
+          for (let i = 0; i < PHOTOSHOP_PAIRS.length; i++) {
+            const x = mod(off + i * span + span, period) - span;
+            xs[i] = x;
+            const cut = Math.max(0, Math.min(cw, Lx - x));
+
+            const beforeCard = beforeEls[i];
+            const afterCard = afterEls[i];
+            const tx = 'translate3d(' + x.toFixed(2) + 'px, 0, 0)';
+            beforeCard.style.transform = tx;
+            afterCard.style.transform = tx;
+
+            if (cut <= 0) {
+              // Wholly on the RIGHT side -> show full BEFORE image
+              beforeCard.style.visibility = 'visible';
+              beforeCard.style.clipPath = 'none';
+              beforeCard.style.webkitMaskImage = 'none';
+              beforeCard.style.maskImage = 'none';
+
+              afterCard.style.visibility = 'hidden';
+            } else if (cut >= cw) {
+              // Wholly on the LEFT side -> show full AFTER image
+              beforeCard.style.visibility = 'hidden';
+
+              afterCard.style.visibility = 'visible';
+              afterCard.style.clipPath = 'none';
+              afterCard.style.webkitMaskImage = 'none';
+              afterCard.style.maskImage = 'none';
+            } else {
+              // Crossing the center scanner line -> AFTER on left, BEFORE on right
+              const cpx = cut.toFixed(2);
+              const rightClip = Math.max(0, cw - cut).toFixed(2);
+
+              beforeCard.style.visibility = 'visible';
+              beforeCard.style.clipPath = 'inset(0px 0px 0px ' + cpx + 'px round 0 1.6vw 1.6vw 0)';
+              const beforeMask = 'linear-gradient(90deg, transparent ' + cpx + 'px, #000 ' + (cut + 24).toFixed(2) + 'px)';
+              beforeCard.style.webkitMaskImage = beforeMask;
+              beforeCard.style.maskImage = beforeMask;
+
+              afterCard.style.visibility = 'visible';
+              afterCard.style.clipPath = 'inset(0px ' + rightClip + 'px 0px 0px round 1.6vw 0 0 1.6vw)';
+              const afterMask = 'linear-gradient(90deg, #000 ' + Math.max(0, cut - 10).toFixed(2) + 'px, transparent ' + cpx + 'px)';
+              afterCard.style.webkitMaskImage = afterMask;
+              afterCard.style.maskImage = afterMask;
+
+              crossingIdx = i;
+              crossingProg = cut / cw;
+            }
+          }
+
+          // Update floating retouch pass pill
+          if (crossingIdx !== -1) {
+            const pair = PHOTOSHOP_PAIRS[crossingIdx];
+            const targetPct = Math.round(crossingProg * 100);
+            if (crossingIdx !== activeCrossIdx) {
+              activeCrossIdx = crossingIdx;
+              shownPct = targetPct;
+              pctEl.textContent = pair.category;
+            } else {
+              shownPct += (targetPct - shownPct) * Math.min(1, dt * 14);
+            }
+            numEl.textContent = Math.round(shownPct) + '% edited';
+          }
+
+          drawFx(xs, now * 0.001, dt);
+        }
+
+        let rafId = 0;
+        function tick(now) {
+          rafId = 0;
+          if (!inView) return;
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTs) * 0.001));
+          lastFrameTs = now;
+          renderStep(now, dt);
+          if (!reducedMotion) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function startLoop() {
+          if (rafId) return;
+          lastFrameTs = performance.now();
+          if (reducedMotion) {
+            renderStep(lastFrameTs, 0.016);
+          } else {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        measure();
+        renderStep(performance.now(), 0.016);
+
+        window.addEventListener('resize', function () {
+          measure();
+          renderStep(performance.now(), 0.016);
+        });
+
+        if ('IntersectionObserver' in window) {
+          const dObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              inView = entry.isIntersecting;
+              if (inView) {
+                measure();
+                startLoop();
+              } else if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            });
+          }, { threshold: 0.02 });
+          dObs.observe(stage);
+        } else {
+          inView = true;
+          startLoop();
+        }
+      })();
+
+      /* ============================================================
+         SCROLL REVEALS (INTRO, FEATURES, NIGHT HEADLINE)
+         ============================================================ */
+      const introSec = document.getElementById('intro');
+      const featuresSec = document.getElementById('features');
+      const nightSec = document.getElementById('night');
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        introSec.classList.add('is-visible');
+        featuresSec.classList.add('is-visible');
+        nightSec.classList.add('is-visible');
+        featuresInView = true;
+      } else {
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+            if (entry.target === featuresSec) {
+              featuresInView = entry.isIntersecting;
+            }
+          });
+        }, { threshold: 0.14 });
+
+        revealObserver.observe(introSec);
+        revealObserver.observe(featuresSec);
+        revealObserver.observe(nightSec);
+      }
+
+      /* ============================================================
+         HAND-WRITTEN WEBGL TORN-PAPER SHADER (NO LIBRARIES)
+         ============================================================ */
+      const VERT_SRC = [
+        'attribute vec2 aPos;',
+        'varying vec2 vUv;',
+        'void main() {',
+        '  vUv = aPos * 0.5 + 0.5;',
+        '  gl_Position = vec4(aPos, 0.0, 1.0);',
+        '}'
+      ].join('\n');
+
+      const FRAG_SRC = [
+        'precision highp float;',
+        'varying vec2 vUv;',
+        '',
+        'uniform sampler2D uSky;',
+        'uniform sampler2D uUnder;',
+        'uniform sampler2D uHand;',
+        'uniform vec2 uRes;',
+        'uniform float uAspect;',
+        'uniform float uSkyAspect;',
+        'uniform float uUnderAspect;',
+        'uniform float uTime;',
+        'uniform float uOpen;',
+        'uniform float uMode;', // 0.0 = hero (hole + hand), 1.0 = night band (vertical split)
+        'uniform vec2 uPointer;',
+        'uniform vec3 uCursor;', // xy = aspect-corrected pos, z = radius
+        'uniform vec3 uTears[18];', // xy = aspect-corrected pos, z = radius
+        '',
+        'float hash(vec2 p) {',
+        '  p = fract(p * vec2(123.34, 456.21));',
+        '  p += dot(p, p + 45.32);',
+        '  return fract(p.x * p.y);',
+        '}',
+        '',
+        'float noise(vec2 p) {',
+        '  vec2 i = floor(p);',
+        '  vec2 f = fract(p);',
+        '  vec2 u = f * f * (3.0 - 2.0 * f);',
+        '  return mix(',
+        '    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),',
+        '    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),',
+        '    u.y',
+        '  );',
+        '}',
+        '',
+        'float fbm(vec2 p) {',
+        '  float v = 0.0;',
+        '  float a = 0.5;',
+        '  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);',
+        '  for (int i = 0; i < 4; i++) {',
+        '    v += a * noise(p);',
+        '    p = rot * p * 2.03 + vec2(17.1, 31.7);',
+        '    a *= 0.5;',
+        '  }',
+        '  return v;',
+        '}',
+        '',
+        'float smax(float a, float b, float k) {',
+        '  float h = max(k - abs(a - b), 0.0) / k;',
+        '  return max(a, b) + h * h * k * 0.25;',
+        '}',
+        '',
+        'vec2 coverUv(vec2 uv, float viewAspect, float texAspect, float zoom, vec2 offset) {',
+        '  vec2 s = vec2(1.0);',
+        '  if (viewAspect > texAspect) {',
+        '    s.y = texAspect / viewAspect;',
+        '  } else {',
+        '    s.x = viewAspect / texAspect;',
+        '  }',
+        '  return clamp((uv - 0.5) * s / zoom + 0.5 + offset, 0.001, 0.999);',
+        '}',
+        '',
+        'float tearCircle(vec2 p, vec3 tear) {',
+        '  float r = tear.z;',
+        '  float sink = (1.0 - smoothstep(0.0, 0.028, r)) * 0.14;',
+        '  return r - length(p - tear.xy) - sink;',
+        '}',
+        '',
+        'float sampleHandAlpha(vec2 uv) {',
+        '  if (uv.x <= 0.0 || uv.x >= 1.0 || uv.y <= 0.0 || uv.y >= 1.0) return 0.0;',
+        '  float a = texture2D(uHand, uv).a;',
+        '  float wristFade = smoothstep(0.12, 0.72, length(vec2(1.0) - uv));',
+        '  float edgeFade = smoothstep(1.0, 0.96, uv.x) * smoothstep(1.0, 0.96, uv.y);',
+        '  return a * wristFade * edgeFade;',
+        '}',
+        '',
+        'void main() {',
+        '  vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);',
+        '  float field = -1.0;',
+        '  vec2 holeCenter = vec2(0.0, -0.03);',
+        '',
+        '  if (uMode < 0.5) {',
+        '    // Hero base hole: centre (0, -0.03), radius 0.235 * open, squeezed 14% horizontally',
+        '    vec2 q = p - holeCenter;',
+        '    vec2 qs = vec2(q.x / 0.86, q.y);',
+        '    float openMask = smoothstep(0.0, 0.22, uOpen);',
+        '    float baseN = (fbm(q * 3.8 + vec2(2.3, 1.7)) - 0.5) * 0.16 * openMask;',
+        '    float baseSink = (1.0 - smoothstep(0.0, 0.14, uOpen)) * 0.18;',
+        '    field = (0.235 * uOpen + baseN) - length(qs) - baseSink;',
+        '  } else {',
+        '    // Night band vertical ragged split around 60% across, sweeping in from right',
+        '    float targetX = 0.10 * uAspect;',
+        '    float startX = 0.5 * uAspect + 0.30;',
+        '    float splitX = mix(startX, targetX, uOpen) + p.y * 0.12;',
+        '    float splitN = (fbm(vec2(p.y * 2.8 + 4.1, p.x * 1.4 + 1.9)) - 0.5) * 0.34;',
+        '    field = (p.x - splitX) + splitN;',
+        '  }',
+        '',
+        '  // Live cursor circle',
+        '  if (uCursor.z > 0.0005) {',
+        '    field = smax(field, tearCircle(p, uCursor), 0.045);',
+        '  }',
+        '',
+        '  // Up to 18 cursor tears',
+        '  for (int i = 0; i < 18; i++) {',
+        '    if (uTears[i].z > 0.0005) {',
+        '      field = smax(field, tearCircle(p, uTears[i]), 0.045);',
+        '    }',
+        '  }',
+        '',
+        '  // Three octaves of ragged paper edge noise',
+        '  float eNoise = (noise(p * 13.0 + vec2(3.1, 7.4)) - 0.5) * 0.05',
+        '               + (noise(p * 42.0 + vec2(11.3, 5.2)) - 0.5) * 0.022',
+        '               + (noise(p * 120.0 + vec2(27.8, 19.1)) - 0.5) * 0.006;',
+        '  float torn = field + eNoise;',
+        '',
+        '  // Sky texture: cover-fitted, zoomed 6%, 2-min sideways drift +-1.2%, slow flow 0.6%, pointer +0.6%',
+        '  float driftX = sin(uTime * 0.05235988) * 0.012;',
+        '  vec2 skyFlow = vec2(',
+        '    noise(vUv * 2.6 + vec2(uTime * 0.025, 1.3)) - 0.5,',
+        '    noise(vUv * 2.6 + vec2(7.1, uTime * 0.025)) - 0.5',
+        '  ) * 0.006;',
+        '  vec2 skyUv = coverUv(vUv, uAspect, uSkyAspect, 1.06, vec2(driftX, 0.0) + skyFlow + uPointer * 0.006);',
+        '  vec3 skyCol = texture2D(uSky, skyUv).rgb;',
+        '',
+        '  // Under texture (painting or night sky): cover-fitted, zoomed 10%, opposite pointer -1.6%',
+        '  vec2 underUv = coverUv(vUv, uAspect, uUnderAspect, 1.10, -uPointer * 0.016);',
+        '  vec3 underCol = texture2D(uUnder, underUv).rgb;',
+        '',
+        '  // Paper edge geometry',
+        '  float aa = max(1.4 / uRes.y, 0.0014);',
+        '  float holeMask = smoothstep(-aa, aa, torn);',
+        '  float outside = max(0.0, -torn);',
+        '  float edgeW = mix(0.007, 0.023, noise(p * 18.0 + vec2(4.7, 9.2)));',
+        '  float coreOuter = smoothstep(edgeW + aa * 1.4, edgeW - aa * 1.4, outside);',
+        '',
+        '  // Torn white paper core (#fbfaf6) with fine fibre noise & rim darkening',
+        '  float fiber = (noise(p * 260.0) - 0.5) * 0.055 + (noise(p * 95.0) - 0.5) * 0.03;',
+        '  float coreRimDark = mix(0.78, 1.0, smoothstep(0.0, edgeW * 0.55, outside));',
+        '  vec3 coreCol = (vec3(0.984, 0.980, 0.965) + fiber) * coreRimDark;',
+        '',
+        '  // Lifted lip darkening (up to 13% over 0.05 band) + thin highlight just before core',
+        '  float pastCore = max(0.0, outside - edgeW);',
+        '  float lipDark = 1.0 - 0.13 * (1.0 - smoothstep(0.0, 0.05, pastCore)) * smoothstep(0.0, 0.004, pastCore);',
+        '  float lipHi = 0.065 * exp(-pastCore * 280.0);',
+        '  skyCol = skyCol * lipDark + vec3(lipHi);',
+        '',
+        '  // Inner shadow on painting/night: 42% at rim -> 100% at 0.075 units in',
+        '  float innerShadow = mix(0.42, 1.0, smoothstep(0.0, 0.075, max(0.0, torn)));',
+        '  underCol *= innerShadow;',
+        '',
+        '  vec3 col = mix(skyCol, coreCol, coreOuter);',
+        '  col = mix(col, underCol, holeMask);',
+        '',
+        '  // Painted hand draped over torn edge (hero only)',
+        '  if (uMode < 0.5 && uOpen > 0.5) {',
+        '    float handProg = clamp((uOpen - 0.5) / 0.5, 0.0, 1.0);',
+        '    float handDrop = 1.0 - pow(1.0 - handProg, 3.0);',
+        '    vec2 handCenter = holeCenter + vec2(0.045, -0.165) + vec2(0.0, (1.0 - handDrop) * 0.05) - uPointer * 0.005;',
+        '    vec2 handUv = (p - handCenter) / 0.5 + 0.5;',
+        '',
+        '    // Soft offset shadow (42%) cast onto the paper outside the hole',
+        '    vec2 shBase = handUv + vec2(-0.022, 0.030);',
+        '    float sh = sampleHandAlpha(shBase) * 0.40',
+        '             + sampleHandAlpha(shBase + vec2(0.012, 0.0)) * 0.15',
+        '             + sampleHandAlpha(shBase - vec2(0.012, 0.0)) * 0.15',
+        '             + sampleHandAlpha(shBase + vec2(0.0, 0.012)) * 0.15',
+        '             + sampleHandAlpha(shBase - vec2(0.0, 0.012)) * 0.15;',
+        '    col *= mix(1.0, 1.0 - 0.42 * sh * handProg, 1.0 - holeMask);',
+        '',
+        '    if (handUv.x > 0.0 && handUv.x < 1.0 && handUv.y > 0.0 && handUv.y < 1.0) {',
+        '      vec4 handTex = texture2D(uHand, handUv);',
+        '      float hAlpha = sampleHandAlpha(handUv) * handProg;',
+        '      float handShadeMask = smoothstep(-0.018, 0.032, torn);',
+        '      vec3 handCol = handTex.rgb * mix(1.0, 0.62, handShadeMask);',
+        '      col = mix(col, handCol, hAlpha);',
+        '    }',
+        '  }',
+        '',
+        '  // Animated film grain (+-0.9%)',
+        '  float grain = (hash(gl_FragCoord.xy + fract(uTime * 37.13) * 100.0) - 0.5) * 0.018;',
+        '  col = clamp(col + grain, 0.0, 1.0);',
+        '',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '}'
+      ].join('\n');
+
+      function openCurve(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        return 1 - Math.pow(1 - t, 4) + Math.sin(t * Math.PI) * t * 0.065;
+      }
+
+      function smoothstep(e0, e1, x) {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function tearEnvelope(age, life) {
+        if (age < 0 || age >= life) return 0;
+        const p = age / life;
+        if (p < 0.07) {
+          const g = p / 0.07;
+          return 1 - Math.pow(1 - g, 3);
+        }
+        return 1 - smoothstep(0.07, 1.0, p);
+      }
+
+      function loadImage(url) {
+        return new Promise(function (resolve, reject) {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.decoding = 'async';
+          img.onload = function () { resolve(img); };
+          img.onerror = function (err) { reject(err); };
+          img.src = url;
+        });
+      }
+
+      function createTearSurface(opts) {
+        const canvas = opts.canvas;
+        const gl = canvas.getContext('webgl', {
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          preserveDrawingBuffer: true,
+          powerPreference: 'high-performance'
+        });
+
+        if (!gl) {
+          canvas.style.display = 'none';
+          return null;
+        }
+
+        // Detect software WebGL (e.g., headless Chromium SwiftShader) to avoid saturating CPU
+        let isSoftwareGl = false;
+        try {
+          const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          const rendererStr = dbg
+            ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+            : gl.getParameter(gl.RENDERER);
+          if (/swiftshader|llvmpipe|software|mesa/i.test(String(rendererStr || ''))) {
+            isSoftwareGl = true;
+          }
+        } catch (_) {}
+
+        function compile(type, src) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            console.error('Shader error:', gl.getShaderInfoLog(sh));
+            return null;
+          }
+          return sh;
+        }
+
+        const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+        const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+        if (!vs || !fs) {
+          canvas.style.display = 'none';
+          return null;
+        }
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error('Program link error:', gl.getProgramInfoLog(prog));
+          canvas.style.display = 'none';
+          return null;
+        }
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const aPos = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const loc = {
+          uSky: gl.getUniformLocation(prog, 'uSky'),
+          uUnder: gl.getUniformLocation(prog, 'uUnder'),
+          uHand: gl.getUniformLocation(prog, 'uHand'),
+          uRes: gl.getUniformLocation(prog, 'uRes'),
+          uAspect: gl.getUniformLocation(prog, 'uAspect'),
+          uSkyAspect: gl.getUniformLocation(prog, 'uSkyAspect'),
+          uUnderAspect: gl.getUniformLocation(prog, 'uUnderAspect'),
+          uTime: gl.getUniformLocation(prog, 'uTime'),
+          uOpen: gl.getUniformLocation(prog, 'uOpen'),
+          uMode: gl.getUniformLocation(prog, 'uMode'),
+          uPointer: gl.getUniformLocation(prog, 'uPointer'),
+          uCursor: gl.getUniformLocation(prog, 'uCursor'),
+          uTears: gl.getUniformLocation(prog, 'uTears[0]')
+        };
+
+        gl.uniform1i(loc.uSky, 0);
+        gl.uniform1i(loc.uUnder, 1);
+        gl.uniform1i(loc.uHand, 2);
+        gl.uniform1f(loc.uMode, opts.mode);
+
+        function uploadTexture(unit, img) {
+          const tex = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          return tex;
+        }
+
+        function uploadEmptyTexture(unit) {
+          const tex = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+          return tex;
+        }
+
+        let width = 1;
+        let height = 1;
+        let aspect = 16 / 9;
+        let skyAspect = 16 / 9;
+        let underAspect = 16 / 9;
+        let ready = false;
+        let visible = true;
+        let openStartTime = null;
+        let startTime = performance.now();
+        let lastFrameTime = 0;
+
+        // Pointer & tears state
+        let pointerTargetX = 0;
+        let pointerTargetY = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+        let cursorOver = false;
+        let cursorPx = 0;
+        let cursorPy = 0;
+        let cursorRadius = 0;
+        let lastDropX = null;
+        let lastDropY = null;
+
+        const MAX_TEARS = 18;
+        const tears = [];
+        const tearBuffer = new Float32Array(MAX_TEARS * 3);
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = isSoftwareGl ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.5);
+          const w = Math.max(1, Math.round(rect.width * dpr));
+          const h = Math.max(1, Math.round(rect.height * dpr));
+          if (w !== width || h !== height) {
+            width = w;
+            height = h;
+            canvas.width = w;
+            canvas.height = h;
+            aspect = rect.width / Math.max(1, rect.height);
+            gl.viewport(0, 0, w, h);
+          }
+        }
+
+        function eventToAspectCoords(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const u = (clientX - rect.left) / Math.max(1, rect.width);
+          const v = 1 - (clientY - rect.top) / Math.max(1, rect.height);
+          return {
+            x: (u - 0.5) * aspect,
+            y: v - 0.5,
+            nx: u * 2 - 1,
+            ny: v * 2 - 1
+          };
+        }
+
+        function addTear(x, y, radius, life) {
+          const now = performance.now() * 0.001;
+          tears.push({ x: x, y: y, r: radius, born: now, life: life });
+          if (tears.length > MAX_TEARS) {
+            tears.shift();
+          }
+          canvas.dataset.tearCount = String(tears.length);
+          if (isSoftwareGl && ready && visible) {
+            renderFrame(performance.now());
+            schedule();
+          }
+        }
+
+        function handleMove(clientX, clientY) {
+          if (reducedMotion) return;
+          const pt = eventToAspectCoords(clientX, clientY);
+          pointerTargetX = Math.max(-1, Math.min(1, pt.nx));
+          pointerTargetY = Math.max(-1, Math.min(1, pt.ny));
+          cursorOver = true;
+          cursorPx = pt.x;
+          cursorPy = pt.y;
+
+          if (opts.onFirstMove) {
+            opts.onFirstMove();
+          }
+
+          if (lastDropX === null) {
+            lastDropX = pt.x;
+            lastDropY = pt.y;
+            addTear(pt.x, pt.y, 0.085 + Math.random() * 0.03, opts.tearLife);
+          } else {
+            const dx = pt.x - lastDropX;
+            const dy = pt.y - lastDropY;
+            if (Math.hypot(dx, dy) >= 0.055) {
+              lastDropX = pt.x;
+              lastDropY = pt.y;
+              addTear(pt.x, pt.y, 0.085 + Math.random() * 0.03, opts.tearLife);
+            }
+          }
+          if (isSoftwareGl && ready && visible) schedule();
+        }
+
+        function handleDown(clientX, clientY) {
+          if (reducedMotion) return;
+          const pt = eventToAspectCoords(clientX, clientY);
+          cursorOver = true;
+          cursorPx = pt.x;
+          cursorPy = pt.y;
+          lastDropX = pt.x;
+          lastDropY = pt.y;
+          if (opts.onFirstMove) opts.onFirstMove();
+          addTear(pt.x, pt.y, 0.17, 4.2);
+        }
+
+        canvas.addEventListener('pointermove', function (e) {
+          handleMove(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointerdown', function (e) {
+          handleDown(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointerleave', function () {
+          cursorOver = false;
+          lastDropX = null;
+          lastDropY = null;
+          pointerTargetX = 0;
+          pointerTargetY = 0;
+          if (isSoftwareGl && ready && visible) schedule();
+        });
+        canvas.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches[0]) {
+            handleMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        // Observe visibility so we only render while on screen
+        if ('IntersectionObserver' in window) {
+          const visObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              visible = entry.isIntersecting;
+              if (visible && ready && openStartTime === null) {
+                openStartTime = performance.now();
+              }
+              if (visible && ready && !reducedMotion) {
+                schedule();
+              }
+            });
+          }, { threshold: 0.02 });
+          visObs.observe(canvas);
+        }
+
+        window.addEventListener('resize', function () {
+          resize();
+          if (ready) renderFrame(performance.now());
+        });
+
+        let rafId = 0;
+        let lastOpenVal = 0;
+        function schedule() {
+          if (rafId || !visible || !ready || reducedMotion) return;
+          if (isSoftwareGl) {
+            const active = lastOpenVal < 0.999 || tears.length > 0 || cursorRadius > 0.004 || cursorOver;
+            if (!active) return;
+            rafId = setTimeout(function () {
+              rafId = 0;
+              loop(performance.now());
+            }, 130);
+          } else {
+            rafId = requestAnimationFrame(function (ts) {
+              rafId = 0;
+              loop(ts);
+            });
+          }
+        }
+
+        function renderFrame(now) {
+          resize();
+          const sec = (now - startTime) * 0.001;
+          const nowSec = now * 0.001;
+
+          // Opening progression: wait 0.35s, then open over 1.5s with quartic ease-out + slight overshoot
+          let openVal = 1.0;
+          if (!reducedMotion) {
+            if (openStartTime === null) {
+              openVal = 0.0;
+            } else {
+              const elapsed = (now - openStartTime) * 0.001 - 0.35;
+              openVal = openCurve(elapsed / 1.5);
+            }
+          }
+          lastOpenVal = openVal;
+
+          // Smooth pointer & live cursor radius
+          const dt = Math.min(0.15, Math.max(0.001, (now - (lastFrameTime || now)) * 0.001));
+          lastFrameTime = now;
+          const lerp = 1 - Math.exp(-8 * dt);
+          pointerX += (pointerTargetX - pointerX) * lerp;
+          pointerY += (pointerTargetY - pointerY) * lerp;
+          const targetCurR = cursorOver && !reducedMotion ? 0.075 : 0.0;
+          cursorRadius += (targetCurR - cursorRadius) * (1 - Math.exp(-14 * dt));
+
+          // Update tear uniform array
+          tearBuffer.fill(0);
+          let writeIdx = 0;
+          for (let i = tears.length - 1; i >= 0; i--) {
+            const tr = tears[i];
+            const env = tearEnvelope(nowSec - tr.born, tr.life);
+            if (env <= 0.0005 && (nowSec - tr.born) > tr.life * 0.1) {
+              tears.splice(i, 1);
+            } else if (writeIdx < MAX_TEARS) {
+              tearBuffer[writeIdx * 3] = tr.x;
+              tearBuffer[writeIdx * 3 + 1] = tr.y;
+              tearBuffer[writeIdx * 3 + 2] = tr.r * env;
+              writeIdx++;
+            }
+          }
+
+          gl.uniform2f(loc.uRes, width, height);
+          gl.uniform1f(loc.uAspect, aspect);
+          gl.uniform1f(loc.uSkyAspect, skyAspect);
+          gl.uniform1f(loc.uUnderAspect, underAspect);
+          gl.uniform1f(loc.uTime, reducedMotion ? 0.0 : sec);
+          gl.uniform1f(loc.uOpen, openVal);
+          gl.uniform2f(loc.uPointer, pointerX, pointerY);
+          gl.uniform3f(loc.uCursor, cursorPx, cursorPy, cursorRadius);
+          gl.uniform3fv(loc.uTears, tearBuffer);
+
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          canvas.dataset.open = openVal.toFixed(2);
+        }
+
+        function loop(now) {
+          if (!visible || !ready) return;
+          renderFrame(now);
+          schedule();
+        }
+
+        // Load all required textures with anonymous cross-origin
+        const loaders = [loadImage(opts.skyUrl), loadImage(opts.underUrl)];
+        if (opts.handUrl) loaders.push(loadImage(opts.handUrl));
+
+        Promise.all(loaders).then(function (imgs) {
+          const skyImg = imgs[0];
+          const underImg = imgs[1];
+          skyAspect = skyImg.naturalWidth / Math.max(1, skyImg.naturalHeight);
+          underAspect = underImg.naturalWidth / Math.max(1, underImg.naturalHeight);
+
+          uploadTexture(0, skyImg);
+          uploadTexture(1, underImg);
+          if (imgs[2]) {
+            uploadTexture(2, imgs[2]);
+          } else {
+            uploadEmptyTexture(2);
+          }
+
+          ready = true;
+          canvas.dataset.ready = 'true';
+          if (visible) {
+            openStartTime = performance.now();
+          }
+          renderFrame(performance.now());
+          if (!reducedMotion && visible) {
+            schedule();
+          }
+        }).catch(function (err) {
+          console.error('Texture load failed:', err);
+          canvas.style.display = 'none';
+        });
+
+        return { resize: resize };
+      }
+
+      /* ============================================================
+         INIT HERO SKY TEAR & DAY-TO-DUSK WEBGL SURFACES
+         ============================================================ */
+      const heroHint = document.getElementById('heroHint');
+      let hintHidden = false;
+
+      createTearSurface({
+        canvas: document.getElementById('heroCanvas'),
+        mode: 0.0,
+        skyUrl: ASSETS.skyFull,
+        underUrl: ASSETS.heroHome,
+        handUrl: null,
+        tearLife: 2.8,
+        onFirstMove: function () {
+          if (!hintHidden) {
+            hintHidden = true;
+            heroHint.classList.add('hidden');
+          }
+        }
+      });
+
+      createTearSurface({
+        canvas: document.getElementById('nightCanvas'),
+        mode: 1.0,
+        skyUrl: ASSETS.duskDayVilla,
+        underUrl: ASSETS.duskNightVilla,
+        handUrl: null,
+        tearLife: 3.6
+      });
+    })();
+  </script>
+</body>
+</html>

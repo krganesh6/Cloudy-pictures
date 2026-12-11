@@ -1,0 +1,28 @@
+Cloudy Pictures (https://cloudypictures.com/) - Extracted Images
+=================================================================
+
+Brand & Icons:
+- logo.png                     (Site logo)
+- favicon.ico                  (Browser favicon)
+- apple-touch-icon.png         (Touch icon)
+- cd-arrows.svg                (Before/After slider arrows icon)
+
+Hero Slides:
+- slide/slide-1.jpg            (Hero slide 1)
+- slide/slide-2.jpg            (Hero slide 2)
+- slide/slide-3.jpg            (Hero slide 3)
+
+Before / After Image Enhancement Pairs:
+- before-1.jpeg  <->  after-1.jpeg   (Pair 1: Original vs Modified)
+- before-2.jpeg  <->  after-2.jpeg   (Pair 2: Original vs Modified)
+
+Portfolio Gallery:
+- portfolio/portfolio-1.jpg    (Still Image Retouch)
+- portfolio/portfolio-2.jpg    (Unwanted Object Removal)
+- portfolio/portfolio-3.jpg    (Day To Dusk)
+- portfolio/portfolio-4.jpg    (Virtual Staging)
+- portfolio/portfolio-5.jpg    (Flambient)
+- portfolio/portfolio-6.jpg    (Twilight)
+- portfolio/portfolio-7.jpg    (HDR)
+- portfolio/portfolio-8.jpg    (HDR)
+- portfolio/portfolio-9.jpg    (HDR)
