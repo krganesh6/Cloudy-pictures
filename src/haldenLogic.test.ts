@@ -54,9 +54,21 @@ test('hash32 is deterministic and normalized in [0, 1)', () => {
   assert.ok(v1 >= 0 && v1 < 1);
 });
 
-test('index.html contains Cloudy Pictures brand, Before/After scanner pairs, portfolio gallery, lightbox, and no navbar', () => {
+test('the studio homepage has one heading, working section targets and three photo comparisons', () => {
   const html = fs.readFileSync('index.html', 'utf8');
-  assert.ok(!html.includes('class="hero-nav"'), 'Hero navbar should remain removed');
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
+  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  for (const id of ['features', 'distill', 'portfolio']) {
+    assert.ok(header.includes('href="#' + id + '"'));
+    assert.ok(html.includes('id="' + id + '"'));
+  }
+  assert.deepEqual(Array.from(header.matchAll(/data-print="(\w+)"/g), match => match[1]),
+    ['lens', 'split', 'gallery']);
+  assert.ok(header.includes('mailto:info@cloudypictures.com'));
+});
+
+test('index.html contains Cloudy Pictures brand, Before/After scanner pairs, portfolio gallery and lightbox', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
   const requiredStrings = [
     'IBM+Plex+Mono',
     'Newsreader',
