@@ -1108,29 +1108,61 @@
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
     }
 
     .pf-card {
-      grid-column: span 4;
       position: relative;
-      aspect-ratio: 3 / 2;
-      overflow: hidden;
-      background: #16181e;
-      border: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid rgba(15, 17, 21, 0.09);
       padding: 0;
       text-align: left;
-      display: block;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
     }
 
-    .pf-card.is-wide {
-      grid-column: span 6;
-      aspect-ratio: 16 / 10;
+    .pf-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 17, 21, 0.2);
+      box-shadow: 0 14px 30px rgba(15, 17, 21, 0.08);
+    }
+
+    .pf-card.is-featured {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .portfolio-grid[data-filtered="true"] .pf-card.is-featured {
+      grid-column: span 1;
+      grid-row: span 1;
     }
 
     .pf-card.is-hidden {
       display: none;
+    }
+
+    .pf-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #16181e;
+    }
+
+    .pf-card.is-featured .pf-card-media {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+
+    .portfolio-grid[data-filtered="true"] .pf-card.is-featured .pf-card-media {
+      flex: 0 0 auto;
+      aspect-ratio: 4 / 3;
+      min-height: 0;
     }
 
     .pf-card img {
@@ -1146,32 +1178,50 @@
     }
 
     .pf-card-cap {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 36px 18px 16px;
-      background: linear-gradient(180deg, transparent 0%, rgba(12, 14, 18, 0.82) 100%);
+      padding: 14px 16px;
+      background: var(--paper);
+      border-top: 1px solid rgba(15, 17, 21, 0.07);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      color: #ffffff;
+      color: var(--ink);
     }
 
     .pf-card-name {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 20px;
-      line-height: 1.15;
+      font-size: 19px;
+      line-height: 1.2;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .pf-card-cat {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      background: #f3f4f6;
+      padding: 5px 9px;
       white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .pf-card.is-featured {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .pf-card.is-featured .pf-card-media {
+        flex: 0 0 auto;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
     }
 
     /* Fullscreen Lightbox */
@@ -1523,6 +1573,31 @@
       background: var(--blue-hover);
     }
 
+    .modal-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .modal-status {
+      margin-top: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      border: 1px solid var(--line);
+    }
+
+    .modal-status.is-success {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .modal-status.is-error {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
     /* ============================================================
        RESPONSIVE
        ============================================================ */
@@ -1614,6 +1689,16 @@
       .ps-state { font-size: 2.7cqw; }
       .ps-title { font-size: 4.5cqw; }
       .ps-spec { display: none; }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .pf-card.is-featured {
+        grid-column: span 1;
+      }
+      .pf-card.is-featured .pf-card-media {
+        aspect-ratio: 4 / 3;
+      }
       .portfolio-filters {
         display: grid;
         width: 100%;
@@ -1882,67 +1967,123 @@
         </div>
 
         <div class="portfolio-grid" id="portfolioGrid">
-          <button type="button" class="pf-card is-wide" data-cat="dusk" data-title="Emerald Pool Villa" data-service="Twilight &amp; Lighting" data-src="/cloudypictures-assets/portfolio/portfolio-6.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-6.jpg" alt="Modern twilight luxury villa with illuminated emerald pool" loading="lazy" />
+          <button type="button" class="pf-card is-featured" data-cat="dusk" data-title="Twilight Residence #20" data-service="Day to Night" data-src="/cloudypictures-assets/portfolio/samples/sample-06.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-06.jpg" alt="Twilight exterior front view of home #20 with warm window glow and lamp post" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Emerald Pool Villa</span>
-              <span class="pf-card-cat">Twilight</span>
+              <span class="pf-card-name">Twilight Residence #20</span>
+              <span class="pf-card-cat">Day to Night</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card is-wide" data-cat="exterior" data-title="Coastal Modern Residence" data-service="Exterior HDR &amp; Sky Pull" data-src="/cloudypictures-assets/portfolio/portfolio-8.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-8.jpg" alt="White modern coastal home under vivid blue sky" loading="lazy" />
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Cleared Estate Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg" alt="Clean aerial drone shot of suburban home with construction trucks and dirt removed" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Coastal Modern Residence</span>
-              <span class="pf-card-cat">Exterior HDR</span>
+              <span class="pf-card-name">Cleared Estate Aerial</span>
+              <span class="pf-card-cat">Drone Cleanup</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="interior" data-title="Bay View Penthouse" data-service="HDR Window Pull" data-src="/cloudypictures-assets/portfolio/portfolio-9.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-9.jpg" alt="Panoramic waterfront living room with bright skyline views" loading="lazy" />
+          <button type="button" class="pf-card" data-cat="interior" data-title="Open Living &amp; Kitchen" data-service="Interior HDR &amp; Window Pull" data-src="/cloudypictures-assets/portfolio/samples/sample-08.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-08.jpg" alt="Open-concept living room with sectional sofa, fireplace, and kitchen island" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Bay View Penthouse</span>
-              <span class="pf-card-cat">HDR Blend</span>
+              <span class="pf-card-name">Open Living &amp; Kitchen</span>
+              <span class="pf-card-cat">Interior HDR</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="interior" data-title="Open Dining &amp; Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/slide/slide-2.jpg">
-            <img src="/cloudypictures-assets/slide/slide-2.jpg" alt="Warm timber dining and living room interior retouch" loading="lazy" />
+          <button type="button" class="pf-card" data-cat="interior" data-title="Hearth &amp; Coffered Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/portfolio/samples/sample-09.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-09.jpg" alt="Living suite featuring white mantle fireplace, wall TV, and hardwood floors" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Open Dining &amp; Lounge</span>
+              <span class="pf-card-name">Hearth &amp; Coffered Lounge</span>
               <span class="pf-card-cat">Flambient</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Brick Estate &amp; Pool" data-service="Exterior HDR &amp; Lawn" data-src="/cloudypictures-assets/portfolio/portfolio-7.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-7.jpg" alt="Classic brick estate with turquoise swimming pool and manicured hedges" loading="lazy" />
+          <button type="button" class="pf-card" data-cat="interior" data-title="Bright Granite Kitchen" data-service="Interior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-10.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-10.jpg" alt="White shaker cabinet kitchen with granite island, pendant lights, and barstools" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Brick Estate &amp; Pool</span>
+              <span class="pf-card-name">Bright Granite Kitchen</span>
+              <span class="pf-card-cat">Interior HDR</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Neighborhood Corner Drone" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-01.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-01.jpg" alt="Drone aerial view of brown Craftsman-style home and curved neighborhood sidewalk" loading="lazy" />
+            </div>
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Neighborhood Corner Drone</span>
+              <span class="pf-card-cat">Aerial Drone</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Horizon Subdivision Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg" alt="Wide aerial drone panorama of residential street with construction vehicles removed" loading="lazy" />
+            </div>
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Horizon Subdivision Aerial</span>
+              <span class="pf-card-cat">Drone Cleanup</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Poolside Yard Aerial" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-04.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-04.jpg" alt="Overhead drone shot of fenced backyard with pool and neighboring homes" loading="lazy" />
+            </div>
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Poolside Yard Aerial</span>
+              <span class="pf-card-cat">Aerial Drone</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Ridgeview Aerial Overview" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-05.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-05.jpg" alt="Elevated drone view overlooking residential cul-de-sac and wooded treeline" loading="lazy" />
+            </div>
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Ridgeview Aerial Overview</span>
+              <span class="pf-card-cat">Aerial Drone</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Daylight Front Elevation" data-service="Exterior HDR &amp; Sky" data-src="/cloudypictures-assets/portfolio/samples/sample-07.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-07.jpg" alt="Daytime front exterior of home #20 with crisp lawn and balanced blue sky" loading="lazy" />
+            </div>
+            <div class="pf-card-cap">
+              <span class="pf-card-name">Daylight Front Elevation</span>
               <span class="pf-card-cat">Exterior HDR</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="dusk" data-title="Sunset Courtyard Villa" data-service="Day to Dusk" data-src="/cloudypictures-assets/portfolio/portfolio-3.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-3.jpg" alt="Poolside villa converted from overcast day to purple twilight dusk" loading="lazy" />
+          <button type="button" class="pf-card" data-cat="interior" data-title="Screened Sunroom Patio" data-service="Indoor-Outdoor HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-11.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-11.jpg" alt="Screened-in porch dining lounge with string lights and clear backyard window pull" loading="lazy" />
+            </div>
             <div class="pf-card-cap">
-              <span class="pf-card-name">Sunset Courtyard Villa</span>
-              <span class="pf-card-cat">Day to Dusk</span>
+              <span class="pf-card-name">Screened Sunroom Patio</span>
+              <span class="pf-card-cat">Sunroom HDR</span>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Crimson Porch Colonial" data-service="Sky Replacement &amp; Color" data-src="/cloudypictures-assets/slide/slide-3.jpg">
-            <img src="/cloudypictures-assets/slide/slide-3.jpg" alt="Red two-story suburban home with clear blue sky replacement" loading="lazy" />
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Crimson Porch Colonial</span>
-              <span class="pf-card-cat">Sky &amp; Curb</span>
+          <button type="button" class="pf-card" data-cat="exterior" data-title="Stone Terrace &amp; Lawn" data-service="Exterior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-12.jpg">
+            <div class="pf-card-media">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-12.jpg" alt="Backyard paver patio with Adirondack chairs, manicured lawn, and black fence" loading="lazy" />
             </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="interior" data-title="Coffered Living Suite" data-service="Still Image Retouch" data-src="/cloudypictures-assets/portfolio/portfolio-1.jpg">
-            <img src="/cloudypictures-assets/portfolio/portfolio-1.jpg" alt="Bright luxury living room with coffered ceiling and fireplace" loading="lazy" />
             <div class="pf-card-cap">
-              <span class="pf-card-name">Coffered Living Suite</span>
-              <span class="pf-card-cat">Still Retouch</span>
+              <span class="pf-card-name">Stone Terrace &amp; Lawn</span>
+              <span class="pf-card-cat">Exterior HDR</span>
             </div>
           </button>
         </div>
@@ -2176,6 +2317,9 @@
         showDialog(lightbox, lightboxClose);
       }
 
+      // Get a free access key at https://web3forms.com/ for info@cloudypictures.com and paste it below.
+      const WEB3FORMS_ACCESS_KEY = '3cf06ad3-453b-4676-bdaf-59c0961e0456';
+
       const contactOptions =
         '<div class="contact-options"><a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>' +
         '<a href="tel:+918122772142">+91 81227 72142</a></div>';
@@ -2186,33 +2330,81 @@
           modalBody.innerHTML = '<p class="modal-sub">Email or call us about your shoot, pricing or turnaround.</p>' + contactOptions;
         } else if (['trial', 'photos', 'booking'].includes(type)) {
           const booking = type === 'booking';
+          const submitLabel = booking ? 'Send booking request' : 'Send free edit request';
           modalTitle.textContent = booking ? 'Book an edit' : type === 'photos' ? 'Send test photos' : 'Get a free edit';
           modalBody.innerHTML =
-            '<p class="modal-sub">We’ll open a draft in your email app. Add a photo link here or attach files to the draft, then send it to Cloudy Pictures.</p>' +
+            '<p class="modal-sub">Send your project details directly to Cloudy Pictures. We’ll reply to your email within 12–24 hours.</p>' +
             '<form id="modalForm">' +
+              '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">' +
               '<div class="field"><label for="csName">Your name or studio</label><input id="csName" name="studio" autocomplete="name" maxlength="100" required></div>' +
               '<div class="field"><label for="csEmail">Reply email</label><input id="csEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>' +
               '<div class="field"><label for="csService">Editing needed</label><input id="csService" name="service" maxlength="180" placeholder="HDR blending, day to dusk, virtual staging"></div>' +
               (booking ? '<div class="field"><label for="csJob">Photo count and deadline</label><input id="csJob" name="job" maxlength="150" placeholder="25 photos by Friday"></div>' : '') +
               '<div class="field"><label for="csLink">Photo link (optional)</label><input id="csLink" name="link" type="url" maxlength="1000" placeholder="https://"></div>' +
-              '<button type="submit" class="modal-submit">Open email draft ↗</button>' +
+              '<button type="submit" class="modal-submit" id="modalSubmit">' + submitLabel + '</button>' +
+              '<div class="modal-status" id="modalStatus" role="status" aria-live="polite" hidden></div>' +
             '</form>' + contactOptions;
           const form = document.getElementById('modalForm');
-          form.addEventListener('submit', function (event) {
+          const submitBtn = document.getElementById('modalSubmit');
+          const statusEl = document.getElementById('modalStatus');
+          form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            statusEl.hidden = true;
+            statusEl.className = 'modal-status';
+
+            if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+              statusEl.textContent = 'Web3Forms access key is not set yet. Add your key in index.html or email info@cloudypictures.com directly.';
+              statusEl.classList.add('is-error');
+              statusEl.hidden = false;
+              return;
+            }
+
             const data = new FormData(form);
-            const message = [
-              'Hello Cloudy Pictures,', '',
-              booking ? 'I would like to book an edit.' : 'I would like a free test edit.',
-              'Name or studio: ' + data.get('studio'),
-              'Reply email: ' + data.get('email'),
-              'Editing needed: ' + data.get('service')
-            ];
-            if (booking) message.push('Photo count and deadline: ' + data.get('job'));
-            if (data.get('link')) message.push('Photo link: ' + data.get('link'));
-            const subject = booking ? 'Photo editing booking' : 'Free test edit';
-            window.location.href = 'mailto:info@cloudypictures.com?subject=' + encodeURIComponent(subject) +
-              '&body=' + encodeURIComponent(message.join('\r\n'));
+            const subject = booking
+              ? 'Photo editing booking — Cloudy Pictures'
+              : type === 'photos'
+                ? 'Test photos request — Cloudy Pictures'
+                : 'Free test edit request — Cloudy Pictures';
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            try {
+              const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json'
+                },
+                body: JSON.stringify({
+                  access_key: WEB3FORMS_ACCESS_KEY,
+                  subject: subject,
+                  from_name: String(data.get('studio') || 'Cloudy Pictures Website'),
+                  replyto: String(data.get('email') || ''),
+                  name: String(data.get('studio') || ''),
+                  email: String(data.get('email') || ''),
+                  service: String(data.get('service') || ''),
+                  job: booking ? String(data.get('job') || '') : '',
+                  photo_link: String(data.get('link') || ''),
+                  botcheck: Boolean(data.get('botcheck'))
+                })
+              });
+              const result = await response.json();
+              if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Submission failed.');
+              }
+              form.reset();
+              statusEl.textContent = 'Thanks! Your request was sent to Cloudy Pictures. We’ll reply to your email shortly.';
+              statusEl.classList.add('is-success');
+              statusEl.hidden = false;
+            } catch (err) {
+              statusEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Please try again or email info@cloudypictures.com.';
+              statusEl.classList.add('is-error');
+              statusEl.hidden = false;
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.textContent = submitLabel;
+            }
           });
         } else if (type === 'privacy') {
           modalTitle.textContent = 'Privacy';
@@ -2255,12 +2447,16 @@
       /* ============================================================
          SELECTED PORTFOLIO FILTERS & LIGHTBOX TRIGGERS
          ============================================================ */
+      const portfolioGrid = document.getElementById('portfolioGrid');
       const filterBtns = Array.from(document.querySelectorAll('.pf-btn[data-filter]'));
       const portfolioCards = Array.from(document.querySelectorAll('.pf-card'));
 
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const cat = btn.getAttribute('data-filter');
+          if (portfolioGrid) {
+            portfolioGrid.setAttribute('data-filtered', cat === 'all' ? 'false' : 'true');
+          }
           filterBtns.forEach(function (b) {
             b.setAttribute('aria-pressed', String(b === btn));
           });
@@ -2493,6 +2689,33 @@
            CLOUDY PICTURES REAL BEFORE (RIGHT) / AFTER (LEFT) PAIRS
            ------------------------------------------------------------ */
         const PHOTOSHOP_PAIRS = [
+          {
+            id: 'drone-lot-cleanup',
+            title: 'Drone Lot & Truck Cleanup',
+            category: 'Drone Object Removal',
+            beforeSpec: 'Aerial · Trucks & Dirt',
+            afterSpec: 'Clean · Lawn Restored',
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-02.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg'
+          },
+          {
+            id: 'day-to-night-front',
+            title: 'Twilight Front Elevation',
+            category: 'Day to Night',
+            beforeSpec: 'Daylight · Front Shot',
+            afterSpec: 'Night · Warm Glow',
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-07.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-06.jpg'
+          },
+          {
+            id: 'drone-street-cleanup',
+            title: 'Subdivision Drone Cleanup',
+            category: 'Aerial Cleanup',
+            beforeSpec: 'Aerial · Construction',
+            afterSpec: 'Clean · Street & Lawn',
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-03.jpg',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg'
+          },
           {
             id: 'hdr-living',
             title: 'Classic Living Suite',
