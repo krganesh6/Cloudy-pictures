@@ -13,8 +13,30 @@
   <link rel="apple-touch-icon" href="/cloudypictures-assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/studio.css" />
+  <link rel="stylesheet" href="/src/hero-variations.css" />
+  <script type="module" src="/src/hero-variations.js"></script>
   <style>
+    @font-face {
+      font-family: 'Newsreader';
+      src: url('/fonts/newsreader-latin-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Newsreader';
+      src: url('/fonts/newsreader-latin-italic.woff2') format('woff2');
+      font-style: italic;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
     :root {
       --sans: 'Inter Tight', "Helvetica Neue", Arial, sans-serif;
       --serif: 'Newsreader', "Iowan Old Style", Georgia, serif;
@@ -24,7 +46,6 @@
       --muted: #6f7480;
       --line: #e6e7ea;
       --paper: #ffffff;
-      --backdrop: #bdbdbd;
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
 
@@ -40,7 +61,7 @@
 
     body {
       margin: 0;
-      background: var(--backdrop);
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 16px;
@@ -68,30 +89,87 @@
       outline-offset: 2px;
     }
 
-    /* White sheet framing the entire page */
     .sheet {
       background: var(--paper);
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 6px;
-      position: relative;
       overflow-x: clip;
     }
 
-    /* ============================================================
-       HERO
-       ============================================================ */
+    .sheet > main, .sheet > .footer {
+      max-width: 1480px;
+      margin-inline: auto;
+    }
+
     .hero {
+      --x: 58%;
+      --y: 50%;
+      --radius: min(13.35vw, 240px);
       position: relative;
-      width: 100%;
-      height: clamp(440px, 46.6vw, calc(100svh - 12px));
+      flex: 1;
+      min-height: 0;
       overflow: hidden;
-      background-color: #4f9be8;
-      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70");
-      background-size: cover;
-      background-position: center;
+      background: #202528 url("/cloudypictures-assets/generated/before-twilight-villa.jpg") center / cover;
+      color: white;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    #heroCanvas:not([data-ready]) { opacity: 0; }
+    #heroCanvas { touch-action: pan-y pinch-zoom; }
+    #heroCanvas[data-ready] { cursor: pointer; }
+    #heroCanvas:focus-visible { outline-offset: -3px; }
+
+    /* The loupe is aligned with the photo underneath, even at the image edges. */
+    .lens-image {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("/cloudypictures-assets/portfolio/portfolio-6.jpg") center / cover;
+      clip-path: circle(var(--radius) at var(--x) var(--y));
+    }
+    .viewfinder {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: calc(var(--radius) * 2);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid #ffffffbc;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      box-shadow: 0 0 0 5px #ffffff18, 0 4px 20px #07102024;
+    }
+    .viewfinder svg {
+      width: 44px;
+      fill: none;
+      stroke: white;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 1px 2px #0008);
+    }
+    .hero.full .viewfinder { display: none; }
+    .hero.full .lens-image { clip-path: none; }
+    .hero[data-dragging] #heroCanvas { cursor: crosshair; }
+    .hero-compare {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ffffff9e;
+      border-radius: 32px;
+      padding: 0 20px;
+      min-height: 46px;
+      color: white;
+      background: #10182240;
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      pointer-events: auto;
+      transition: background .2s, color .2s;
+    }
+    .hero-compare:hover { background: white; color: var(--ink); }
+    .hero-compare svg { width: 18px; height: 18px; }
+    @media (max-width: 800px), (max-aspect-ratio: 5/6) {
+      .hero { --radius: min(24vw, 14svh, 205px); }
+      .viewfinder svg { width: 28px; }
     }
 
     .tear-canvas {
@@ -124,66 +202,9 @@
       background: var(--blue-hover);
     }
 
-    .hero-hint {
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      z-index: 5;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 1px 10px rgba(15, 23, 42, 0.35);
-      pointer-events: none;
-      white-space: nowrap;
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-    }
-
-    .hero-hint.hidden {
-      opacity: 0;
-      transform: translate(-50%, 6px);
-    }
-
     /* ============================================================
        INTRO & LOGO STRIP
        ============================================================ */
-    .intro {
-      padding: clamp(56px, 6.8vw, 96px) clamp(20px, 4vw, 48px) clamp(44px, 5.5vw, 76px);
-      text-align: center;
-    }
-
-    .proof-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      max-width: 780px;
-      margin: 0 auto clamp(26px, 3vw, 42px);
-    }
-
-    .proof-hairline {
-      flex: 1;
-      height: 1px;
-      min-width: 24px;
-    }
-
-    .proof-hairline.left {
-      background: linear-gradient(to left, var(--line), transparent);
-    }
-
-    .proof-hairline.right {
-      background: linear-gradient(to right, var(--line), transparent);
-    }
-
-    .proof-inner {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
     .brand-mark-wrap {
       display: inline-flex;
       align-items: center;
@@ -204,39 +225,11 @@
       width: 17px;
     }
 
-    .brand-name-txt {
-      font-weight: 600;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .proof-sep {
-      width: 1px;
-      height: 14px;
-      background: var(--line);
-    }
-
-    .proof-text {
-      font-size: 16px;
-      color: var(--muted);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
     .display-serif {
       font-family: var(--serif);
       font-weight: 340;
       font-variation-settings: "opsz" 72;
       margin: 0;
-    }
-
-    .intro-headline {
-      font-size: clamp(40px, 4.7vw, 68px);
-      line-height: 0.92;
-      letter-spacing: -0.045em;
-      color: var(--ink);
     }
 
     .reveal-line {
@@ -263,7 +256,6 @@
 
     /* Logo strip */
     .logo-strip {
-      margin: 0 -6px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       overflow: hidden;
@@ -453,7 +445,9 @@
       font-size: 14px;
       font-weight: 500;
       padding: 0 6px;
-      white-space: nowrap;
+      min-width: 0;
+      line-height: 1.18;
+      text-wrap: balance;
       transition: color 0.35s var(--ease);
     }
 
@@ -724,11 +718,10 @@
       --d-cw: min(46vw, 680px);
       --d-ch: clamp(320px, 52vh, 455px);
       --d-gap: 4.75vw;
-      --d-top: clamp(270px, 37.5vh, 345px);
+      --d-top: clamp(300px, 37.5vh, 345px);
 
       position: relative;
-      margin: 0 -6px;
-      height: clamp(720px, 100svh, 920px);
+      height: max(calc(var(--d-top) + var(--d-ch) + 70px), min(100svh, 920px));
       background: var(--d-bg);
       color: var(--d-ink);
       font-family: var(--d-sans);
@@ -1411,6 +1404,7 @@
       transition: opacity 0.25s var(--ease);
     }
 
+    .modal-backdrop:not(.open) { visibility: hidden; }
     .modal-backdrop.open {
       opacity: 1;
       pointer-events: auto;
@@ -1419,6 +1413,8 @@
     .modal-box {
       width: 100%;
       max-width: 440px;
+      max-height: calc(100svh - 40px);
+      overflow-y: auto;
       background: var(--paper);
       border: 1px solid var(--line);
       padding: 28px;
@@ -1502,21 +1498,14 @@
       border-color: var(--blue);
     }
 
-    .form-error {
-      color: #c62828;
-      font-size: 13px;
-      margin: 0 0 12px;
-      min-height: 18px;
+    .contact-options {
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+      margin-top: 20px;
     }
-
-    .form-status {
-      padding: 14px;
-      background: #f2f7fe;
-      border: 1px solid #cce2fc;
-      color: var(--ink);
-      font-size: 14.5px;
-      margin-top: 8px;
-    }
+    .contact-options a { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
+    .contact-options a:hover { color: var(--blue-hover); }
 
     .modal-submit {
       width: 100%;
@@ -1571,8 +1560,8 @@
         --d-cw: 84vw;
         --d-ch: 54vw;
         --d-gap: 7vw;
-        --d-top: 50svh;
-        height: max(680px, 92svh);
+        --d-top: 370px;
+        height: calc(var(--d-top) + var(--d-ch) + 78px);
       }
 
       .d-hero {
@@ -1595,20 +1584,57 @@
       }
     }
 
-    @media (max-width: 767px) and (max-height: 700px) {
-      .distill-stage {
-        --d-top: 56svh;
+    @media (min-width: 768px) and (max-width: 1040px) {
+      .d-hero { grid-template-columns: 1fr 1fr; padding-inline: 5vw; }
+      .d-copy { max-width: none; }
+      .distill-stage { --d-cw: 60vw; --d-ch: 40vw; }
+    }
+
+    @media (min-width: 861px) and (max-width: 1080px) {
+      .chart-card { min-width: 192px; }
+      .chart-days, .chart-plot { gap: 4px; }
+      .chart-day { font-size: 10px; }
+    }
+
+    @media (max-width: 880px) {
+      .footer, .footer-links { flex-wrap: wrap; }
+      .night-band { height: 380px; }
+    }
+
+    @media (max-width: 600px) {
+      .tab-bar { height: 60px; }
+      .tab-btn { padding: 0 3px; }
+      .features { padding-block: 46px; }
+      .features-media { min-height: 300px; }
+      .chart-panel { padding: 14px 9px 8px; }
+      .chart-plot { height: 100px; }
+      .chart-days, .chart-plot { gap: 3px; }
+      .chart-day { font-size: 9px; }
+      .d-badge-label { white-space: nowrap; }
+      .ps-state { font-size: 2.7cqw; }
+      .ps-title { font-size: 4.5cqw; }
+      .ps-spec { display: none; }
+      .portfolio-filters {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .pf-btn { padding: 10px 3px; white-space: normal; min-height: 44px; }
+      .pf-card-name { font-size: 18px; }
+      .pf-card-cat { font-size: 10px; text-align: right; }
+      .lightbox { padding: 14px; }
+      .lightbox-close, .modal-close { flex-shrink: 0; }
+      .footer { padding: 24px 18px; }
+      .footer-links { gap: 8px 16px; }
+      .footer-links span { display: none; }
+      .modal-box { padding: 20px; }
+      .field input { font-size: 16px; }
     }
 
     @media (max-width: 480px) {
       .btn-primary {
         padding: 0 15px;
         font-size: 14px;
-      }
-
-      .proof-text {
-        font-size: 15px;
       }
 
       .tab-btn {
@@ -1622,7 +1648,7 @@
       }
 
       .chart-card {
-        width: 66%;
+        width: max(184px, 58%);
         top: 14px;
         right: 14px;
       }
@@ -1630,7 +1656,7 @@
       .footer {
         flex-direction: column;
         align-items: flex-start;
-        gap: 6px;
+        gap: 16px;
       }
     }
 
@@ -1664,34 +1690,86 @@
 </head>
 <body>
   <div class="sheet">
-    <!-- HERO -->
-    <header class="hero" id="hero" data-testid="hero-section">
-      <canvas class="tear-canvas" id="heroCanvas" data-testid="hero-canvas" aria-label="Interactive torn cloudy sky revealing a Cloudy Pictures twilight home behind it"></canvas>
-      <div class="hero-hint" id="heroHint" aria-hidden="true">Move to tear the sky</div>
+    <header class="studio" id="intro">
+      <div class="studio-bar">
+        <a class="studio-brand" href="#intro" aria-label="Cloudy Pictures home">
+          <img src="/cloudypictures-assets/logo.png" alt="" />
+          Cloudy Pictures
+        </a>
+        <nav id="studioLinks" aria-label="Main">
+          <a href="#features">Services</a>
+          <a href="#distill">Before &amp; After</a>
+          <a href="#portfolio">Portfolio</a>
+        </nav>
+        <a class="studio-contact" data-open-modal="contact" href="mailto:info@cloudypictures.com">Get in touch
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>
+        <button class="studio-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="studioLinks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+      </div>
+      <div class="studio-body">
+        <div class="studio-copy">
+          <h1 class="display-serif" id="introHeading">
+            <span class="reveal-line"><span>Real estate</span></span>
+            <span class="reveal-line"><span>photo editing</span></span>
+            <span class="reveal-line"><span><em>by hand.<svg viewBox="0 0 300 24" aria-hidden="true">
+              <path d="M4 20Q137 -4 294 8Q223 7 113 21"/>
+            </svg></em></span></span>
+          </h1>
+          <p>From HDR blending to virtual staging, get listing-ready photos in 12–24 hours.</p>
+          <div class="studio-actions">
+            <a class="studio-try" data-open-modal="trial" href="mailto:info@cloudypictures.com?subject=Free%20test%20edit&amp;body=Hi%20Cloudy%20Pictures%2C%0A%0AI%27d%20like%20a%20free%20test%20edit.%0AEditing%20needed%3A%20%0ASample%20photo%20link%3A%20">
+              Get a free edit
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a class="studio-work" href="#portfolio">View portfolio</a>
+          </div>
+        </div>
+
+        <div class="proofs" role="region" aria-label="Explore photo edits" aria-roledescription="carousel">
+          <div class="print-stack">
+            <div class="print" data-print="lens" data-position="0">
+              <div class="hero" id="hero" data-testid="hero-section">
+                <canvas class="tear-canvas" id="heroCanvas" tabindex="0" role="button" data-testid="hero-canvas" aria-label="Next photo. Drag to reveal the twilight edit. Press Escape to reset."></canvas>
+                <div class="lens-image" aria-hidden="true"></div>
+                <div class="viewfinder" aria-hidden="true">
+                  <svg viewBox="0 0 44 44"><path d="M4 15V5h10M30 5h10v10M40 29v10H30M14 39H4V29M16 22h12M22 16v12"/></svg>
+                </div>
+              </div>
+              <div class="print-caption">
+                <span>Day to dusk</span>
+                <button class="compare-print" id="heroCompare" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0v20M7 3H2v14h5M13 3h5v14h-5"/></svg>
+                  <span>View full edit</span>
+                </button>
+              </div>
+            </div>
+            <div class="print" data-print="split" data-position="1" inert>
+              <div class="hero" data-variant="split"></div>
+              <div class="print-caption"><span>Virtual staging</span><span class="print-note">Before &amp; after</span></div>
+            </div>
+            <div class="print" data-print="gallery" data-position="2" inert>
+              <div class="hero" data-variant="gallery"></div>
+              <div class="print-caption"><span>Selected edits</span><a class="print-note" href="#portfolio">All work ↗</a></div>
+            </div>
+          </div>
+          <div class="proof-bar">
+            <div class="proof-steps">
+              <button type="button" aria-label="Previous photo" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></button>
+              <span class="proof-count" aria-live="polite" aria-atomic="true"><strong>01</strong> / 03</span>
+              <button type="button" aria-label="Next photo" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <div class="proof-tip" aria-hidden="true">
+              <span>Move to reveal</span>
+              <svg viewBox="0 0 68 52"><path d="M2 39Q64 56 59 6m-12 14L59 5l8 17"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main>
-      <!-- INTRO -->
-      <section class="intro" id="intro" aria-labelledby="introHeading">
-        <div class="proof-row">
-          <span class="proof-hairline left" aria-hidden="true"></span>
-          <div class="proof-inner">
-            <span class="brand-mark-wrap">
-              <img class="brand-logo-img" src="/cloudypictures-assets/logo.png" alt="Cloudy Pictures logo" />
-              <span class="brand-name-txt">Cloudy Pictures</span>
-            </span>
-            <span class="proof-sep" aria-hidden="true"></span>
-            <span class="proof-text">Real Estate Photo Post&#8209;Production</span>
-          </div>
-          <span class="proof-hairline right" aria-hidden="true"></span>
-        </div>
-
-        <h1 class="display-serif intro-headline" id="introHeading">
-          <span class="reveal-line"><span>Real Estate Photo Editing</span></span>
-          <span class="reveal-line"><span>Crafted by Hand</span></span>
-        </h1>
-      </section>
-
       <!-- SERVICES MARQUEE STRIP -->
       <section class="logo-strip" id="logos" aria-label="Cloudy Pictures editing services">
         <div class="logo-track" id="logoTrack">
@@ -1764,7 +1842,7 @@
           </div>
           <div>
             <p class="d-copy">Drag across the scanner to inspect real edits — unedited RAW frames enter on the right and emerge HDR&#8209;blended, dusk&#8209;graded, or virtually staged on the left.</p>
-            <button type="button" class="d-cta" data-open-modal="contact">Send Test Photos</button>
+            <button type="button" class="d-cta" data-open-modal="photos">Send Test Photos</button>
           </div>
         </div>
 
@@ -1880,7 +1958,7 @@
           </h2>
           <div class="night-bottom">
             <p class="night-copy">Move across the sky to tear overcast daylight into twilight. 12–24 hour delivery for real estate photographers worldwide.</p>
-            <button type="button" class="btn-white" data-open-modal="contact">Get a Free Trial Edit</button>
+            <button type="button" class="btn-white" data-open-modal="trial">Get a Free Trial Edit</button>
           </div>
         </div>
       </section>
@@ -1897,7 +1975,7 @@
         <span aria-hidden="true">·</span>
         <a href="tel:+918122772142">+91 81227 72142</a>
         <span aria-hidden="true">·</span>
-        <button type="button" data-open-modal="contact">Book Edit</button>
+        <button type="button" data-open-modal="booking">Book Edit</button>
         <span aria-hidden="true">·</span>
         <button type="button" data-open-modal="privacy">Privacy</button>
         <span aria-hidden="true">·</span>
@@ -1941,9 +2019,8 @@
          CLOUDY PICTURES ASSETS & SERVICES DATA
          ============================================================ */
       const ASSETS = {
-        skyFull: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88',
-        skySmall: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70',
-        heroHome: '/cloudypictures-assets/slide/slide-1.jpg',
+        heroBefore: '/cloudypictures-assets/generated/before-twilight-villa.jpg',
+        heroAfter: '/cloudypictures-assets/portfolio/portfolio-6.jpg',
         duskDayVilla: '/cloudypictures-assets/generated/before-twilight-villa.jpg',
         duskNightVilla: '/cloudypictures-assets/portfolio/portfolio-6.jpg'
       };
@@ -2067,16 +2144,28 @@
       const lightboxCat = document.getElementById('lightboxCat');
       const lightboxClose = document.getElementById('lightboxClose');
 
-      function closeModal() {
-        modalBackdrop.classList.remove('open');
-        modalBackdrop.setAttribute('aria-hidden', 'true');
+      let returnFocus;
+      const sheet = document.querySelector('.sheet');
+      function showDialog(dialog, focusTarget) {
+        returnFocus = document.activeElement;
+        sheet.inert = true;
+        document.body.style.overflow = 'hidden';
+        dialog.classList.add('open');
+        dialog.setAttribute('aria-hidden', 'false');
+        focusTarget.focus({ preventScroll: true });
       }
 
-      function closeLightbox() {
-        if (!lightbox) return;
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden', 'true');
+      function hideDialog(dialog) {
+        if (!dialog.classList.contains('open')) return;
+        dialog.classList.remove('open');
+        sheet.inert = false;
+        document.body.style.overflow = '';
+        returnFocus?.focus({ preventScroll: true });
+        dialog.setAttribute('aria-hidden', 'true');
       }
+
+      function closeModal() { hideDialog(modalBackdrop); }
+      function closeLightbox() { hideDialog(lightbox); }
 
       function openLightbox(src, title, service, alt) {
         if (!lightbox) return;
@@ -2084,24 +2173,47 @@
         lightboxImg.alt = alt || title;
         lightboxTitle.textContent = title;
         lightboxCat.textContent = service;
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-        if (lightboxClose) setTimeout(function () { lightboxClose.focus(); }, 40);
+        showDialog(lightbox, lightboxClose);
       }
+
+      const contactOptions =
+        '<div class="contact-options"><a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>' +
+        '<a href="tel:+918122772142">+91 81227 72142</a></div>';
 
       function openModal(type) {
         if (type === 'contact') {
-          modalTitle.textContent = 'Send Test Photos';
+          modalTitle.textContent = 'Get in touch';
+          modalBody.innerHTML = '<p class="modal-sub">Email or call us about your shoot, pricing or turnaround.</p>' + contactOptions;
+        } else if (['trial', 'photos', 'booking'].includes(type)) {
+          const booking = type === 'booking';
+          modalTitle.textContent = booking ? 'Book an edit' : type === 'photos' ? 'Send test photos' : 'Get a free edit';
           modalBody.innerHTML =
-            '<p class="modal-sub">Share your shoot details or a link to sample RAW files. Our Tamilnadu retouching desk delivers test edits within 12–24 hours — or email <strong>info@cloudypictures.com</strong> / call <strong>+91 81227 72142</strong>.</p>' +
-            '<form id="modalForm" novalidate>' +
-              '<div class="field"><label for="csName">Your name or studio</label><input id="csName" name="name" type="text" placeholder="Alex Mercer Photography" required /></div>' +
-              '<div class="field"><label for="csEmail">Email address</label><input id="csEmail" name="email" type="email" placeholder="alex@studio.com" required /></div>' +
-              '<div class="field"><label for="csService">Editing needed</label><input id="csService" name="service" type="text" placeholder="HDR Blending, Day to Dusk, Virtual Staging" /></div>' +
-              '<p class="form-error" id="formError" role="alert"></p>' +
-              '<button type="submit" class="modal-submit">Request Free Trial Edit</button>' +
-            '</form>';
-          wireForm('contact');
+            '<p class="modal-sub">We’ll open a draft in your email app. Add a photo link here or attach files to the draft, then send it to Cloudy Pictures.</p>' +
+            '<form id="modalForm">' +
+              '<div class="field"><label for="csName">Your name or studio</label><input id="csName" name="studio" autocomplete="name" maxlength="100" required></div>' +
+              '<div class="field"><label for="csEmail">Reply email</label><input id="csEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>' +
+              '<div class="field"><label for="csService">Editing needed</label><input id="csService" name="service" maxlength="180" placeholder="HDR blending, day to dusk, virtual staging"></div>' +
+              (booking ? '<div class="field"><label for="csJob">Photo count and deadline</label><input id="csJob" name="job" maxlength="150" placeholder="25 photos by Friday"></div>' : '') +
+              '<div class="field"><label for="csLink">Photo link (optional)</label><input id="csLink" name="link" type="url" maxlength="1000" placeholder="https://"></div>' +
+              '<button type="submit" class="modal-submit">Open email draft ↗</button>' +
+            '</form>' + contactOptions;
+          const form = document.getElementById('modalForm');
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const data = new FormData(form);
+            const message = [
+              'Hello Cloudy Pictures,', '',
+              booking ? 'I would like to book an edit.' : 'I would like a free test edit.',
+              'Name or studio: ' + data.get('studio'),
+              'Reply email: ' + data.get('email'),
+              'Editing needed: ' + data.get('service')
+            ];
+            if (booking) message.push('Photo count and deadline: ' + data.get('job'));
+            if (data.get('link')) message.push('Photo link: ' + data.get('link'));
+            const subject = booking ? 'Photo editing booking' : 'Free test edit';
+            window.location.href = 'mailto:info@cloudypictures.com?subject=' + encodeURIComponent(subject) +
+              '&body=' + encodeURIComponent(message.join('\r\n'));
+          });
         } else if (type === 'privacy') {
           modalTitle.textContent = 'Privacy';
           modalBody.innerHTML = '<p class="modal-sub">Cloudy Pictures treats every client RAW bracket, finished listing gallery, and contact detail as strictly confidential. Uploaded property imagery is used solely to fulfill your retouching orders and is never shared with third parties.</p>';
@@ -2110,46 +2222,14 @@
           modalBody.innerHTML = '<p class="modal-sub">Standard HDR, Flambient, Day-to-Dusk, and Object Removal orders are delivered within 12–24 hours. Clients retain 100% copyright over all original and retouched images, with complimentary revision rounds included.</p>';
         }
 
-        modalBackdrop.classList.add('open');
-        modalBackdrop.setAttribute('aria-hidden', 'false');
-        const firstInput = modalBody.querySelector('input');
-        if (firstInput) setTimeout(function () { firstInput.focus(); }, 60);
-      }
-
-      function wireForm(kind) {
-        const form = document.getElementById('modalForm');
-        const err = document.getElementById('formError');
-        if (!form) return;
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const email = (form.email.value || '').trim();
-          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-          if (kind === 'contact') {
-            const name = (form.name.value || '').trim();
-            if (!name) {
-              err.textContent = 'Please enter your name or studio.';
-              return;
-            }
-            if (!emailOk) {
-              err.textContent = 'Please enter a valid email address.';
-              return;
-            }
-            modalBody.innerHTML =
-              '<div class="form-status"><strong>Trial request received.</strong> Our Cloudy Pictures editors will email upload instructions to ' +
-              escapeHtml(email) + ' shortly.</div>';
-          }
-        });
-      }
-
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, function (c) {
-          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-        });
+        document.getElementById('modalBox').scrollTop = 0;
+        showDialog(modalBackdrop, modalClose);
       }
 
       document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openModal(btn.getAttribute('data-open-modal'));
+        btn.addEventListener('click', function (event) {
+          event.preventDefault();
+          openModal(btn.dataset.openModal);
         });
       });
 
@@ -2284,6 +2364,7 @@
 
         tabButtons.forEach(function (btn, i) {
           btn.setAttribute('aria-selected', String(i === index));
+          btn.tabIndex = i === index ? 0 : -1;
         });
         featPanel.setAttribute('aria-labelledby', 'tab-' + index);
 
@@ -2331,6 +2412,16 @@
         });
       });
 
+      tabBar.addEventListener('keydown', function (e) {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const count = tabButtons.length;
+        const index = e.key === 'Home' ? 0 : e.key === 'End' ? count - 1
+          : (activeTab + (e.key === 'ArrowLeft' ? -1 : 1) + count) % count;
+        tabButtons[index].click();
+        tabButtons[index].focus();
+      });
+
       tabBar.addEventListener('mouseenter', function () { tabBarHovered = true; });
       tabBar.addEventListener('mouseleave', function () { tabBarHovered = false; });
 
@@ -2345,7 +2436,7 @@
         const dt = Math.min(now - lastTabTick, 100);
         lastTabTick = now;
         if (autoAdvance) {
-          if (featuresInView && !tabBarHovered) {
+          if (featuresInView && !tabBarHovered && !tabBar.contains(document.activeElement)) {
             tabElapsed += dt;
             if (tabElapsed >= TAB_DURATION) {
               tabElapsed = 0;
@@ -2889,14 +2980,15 @@
         '',
         'uniform sampler2D uSky;',
         'uniform sampler2D uUnder;',
-        'uniform sampler2D uHand;',
+        'uniform sampler2D uScratch;',
+        'uniform bool uStoreTears;',
         'uniform vec2 uRes;',
         'uniform float uAspect;',
         'uniform float uSkyAspect;',
         'uniform float uUnderAspect;',
         'uniform float uTime;',
         'uniform float uOpen;',
-        'uniform float uMode;', // 0.0 = hero (hole + hand), 1.0 = night band (vertical split)
+        'uniform float uMode;', // 0.0 = hero (scratch mask), 1.0 = night band (vertical split)
         'uniform vec2 uPointer;',
         'uniform vec3 uCursor;', // xy = aspect-corrected pos, z = radius
         'uniform vec3 uTears[18];', // xy = aspect-corrected pos, z = radius
@@ -2951,27 +3043,13 @@
         '  return r - length(p - tear.xy) - sink;',
         '}',
         '',
-        'float sampleHandAlpha(vec2 uv) {',
-        '  if (uv.x <= 0.0 || uv.x >= 1.0 || uv.y <= 0.0 || uv.y >= 1.0) return 0.0;',
-        '  float a = texture2D(uHand, uv).a;',
-        '  float wristFade = smoothstep(0.12, 0.72, length(vec2(1.0) - uv));',
-        '  float edgeFade = smoothstep(1.0, 0.96, uv.x) * smoothstep(1.0, 0.96, uv.y);',
-        '  return a * wristFade * edgeFade;',
-        '}',
-        '',
         'void main() {',
         '  vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);',
         '  float field = -1.0;',
-        '  vec2 holeCenter = vec2(0.0, -0.03);',
         '',
         '  if (uMode < 0.5) {',
-        '    // Hero base hole: centre (0, -0.03), radius 0.235 * open, squeezed 14% horizontally',
-        '    vec2 q = p - holeCenter;',
-        '    vec2 qs = vec2(q.x / 0.86, q.y);',
-        '    float openMask = smoothstep(0.0, 0.22, uOpen);',
-        '    float baseN = (fbm(q * 3.8 + vec2(2.3, 1.7)) - 0.5) * 0.16 * openMask;',
-        '    float baseSink = (1.0 - smoothstep(0.0, 0.14, uOpen)) * 0.18;',
-        '    field = (0.235 * uOpen + baseN) - length(qs) - baseSink;',
+        '    // Previously opened tears, before the original noise and paper shading.',
+        '    field = (texture2D(uScratch, vUv).r - 0.5) * 0.5;',
         '  } else {',
         '    // Night band vertical ragged split around 60% across, sweeping in from right',
         '    float targetX = 0.10 * uAspect;',
@@ -2993,6 +3071,11 @@
         '    }',
         '  }',
         '',
+        '  if (uStoreTears) {',
+        '    gl_FragColor = vec4(vec3(field * 2.0 + 0.5), 1.0);',
+        '    return;',
+        '  }',
+        '',
         '  // Three octaves of ragged paper edge noise',
         '  float eNoise = (noise(p * 13.0 + vec2(3.1, 7.4)) - 0.5) * 0.05',
         '               + (noise(p * 42.0 + vec2(11.3, 5.2)) - 0.5) * 0.022',
@@ -3006,11 +3089,23 @@
         '    noise(vUv * 2.6 + vec2(7.1, uTime * 0.025)) - 0.5',
         '  ) * 0.006;',
         '  vec2 skyUv = coverUv(vUv, uAspect, uSkyAspect, 1.06, vec2(driftX, 0.0) + skyFlow + uPointer * 0.006);',
-        '  vec3 skyCol = texture2D(uSky, skyUv).rgb;',
         '',
         '  // Under texture (painting or night sky): cover-fitted, zoomed 10%, opposite pointer -1.6%',
         '  vec2 underUv = coverUv(vUv, uAspect, uUnderAspect, 1.10, -uPointer * 0.016);',
+        '  // Both versions of the property must stay registered while scratching.',
+        '  if (uMode < 0.5) {',
+        '    skyUv = coverUv(vUv, uAspect, uSkyAspect, 1.0, vec2(0.0));',
+        '    underUv = coverUv(vUv, uAspect, uUnderAspect, 1.0, vec2(0.0));',
+        '  }',
+        '  vec3 skyCol = texture2D(uSky, skyUv).rgb;',
         '  vec3 underCol = texture2D(uUnder, underUv).rgb;',
+        '',
+        '  // A soft photographic blend for the hero. Keep the paper effect below.',
+        '  if (uMode < 0.5) {',
+        '    float reveal = smoothstep(-0.038, 0.038, field + eNoise * 0.45);',
+        '    gl_FragColor = vec4(mix(skyCol, underCol, reveal), 1.0);',
+        '    return;',
+        '  }',
         '',
         '  // Paper edge geometry',
         '  float aa = max(1.4 / uRes.y, 0.0014);',
@@ -3036,31 +3131,6 @@
         '',
         '  vec3 col = mix(skyCol, coreCol, coreOuter);',
         '  col = mix(col, underCol, holeMask);',
-        '',
-        '  // Painted hand draped over torn edge (hero only)',
-        '  if (uMode < 0.5 && uOpen > 0.5) {',
-        '    float handProg = clamp((uOpen - 0.5) / 0.5, 0.0, 1.0);',
-        '    float handDrop = 1.0 - pow(1.0 - handProg, 3.0);',
-        '    vec2 handCenter = holeCenter + vec2(0.045, -0.165) + vec2(0.0, (1.0 - handDrop) * 0.05) - uPointer * 0.005;',
-        '    vec2 handUv = (p - handCenter) / 0.5 + 0.5;',
-        '',
-        '    // Soft offset shadow (42%) cast onto the paper outside the hole',
-        '    vec2 shBase = handUv + vec2(-0.022, 0.030);',
-        '    float sh = sampleHandAlpha(shBase) * 0.40',
-        '             + sampleHandAlpha(shBase + vec2(0.012, 0.0)) * 0.15',
-        '             + sampleHandAlpha(shBase - vec2(0.012, 0.0)) * 0.15',
-        '             + sampleHandAlpha(shBase + vec2(0.0, 0.012)) * 0.15',
-        '             + sampleHandAlpha(shBase - vec2(0.0, 0.012)) * 0.15;',
-        '    col *= mix(1.0, 1.0 - 0.42 * sh * handProg, 1.0 - holeMask);',
-        '',
-        '    if (handUv.x > 0.0 && handUv.x < 1.0 && handUv.y > 0.0 && handUv.y < 1.0) {',
-        '      vec4 handTex = texture2D(uHand, handUv);',
-        '      float hAlpha = sampleHandAlpha(handUv) * handProg;',
-        '      float handShadeMask = smoothstep(-0.018, 0.032, torn);',
-        '      vec3 handCol = handTex.rgb * mix(1.0, 0.62, handShadeMask);',
-        '      col = mix(col, handCol, hAlpha);',
-        '    }',
-        '  }',
         '',
         '  // Animated film grain (+-0.9%)',
         '  float grain = (hash(gl_FragCoord.xy + fract(uTime * 37.13) * 100.0) - 0.5) * 0.018;',
@@ -3100,6 +3170,95 @@
           img.onerror = function (err) { reject(err); };
           img.src = url;
         });
+      }
+
+      // A drag paints the photo. A tap is reserved for photo navigation.
+      function bindLens(canvas, reset) {
+        const hero = canvas.parentElement;
+        const button = document.getElementById('heroCompare');
+        function showFull(show) {
+          hero.classList.toggle('full', show);
+          button.setAttribute('aria-pressed', String(show));
+          hero.style.removeProperty('--x');
+          hero.style.removeProperty('--y');
+          button.querySelector('span').textContent = show ? 'Compare again' : 'View full edit';
+          reset(show);
+        }
+        function move(e) {
+          if (!e.isPrimary || hero.classList.contains('full')) return;
+          if (e.pointerType !== 'mouse' && !hero.hasAttribute('data-dragging')) return;
+          hero.style.setProperty('--x', e.offsetX / canvas.clientWidth * 100 + '%');
+          hero.style.setProperty('--y', e.offsetY / canvas.clientHeight * 100 + '%');
+        }
+        canvas.addEventListener('pointerdown', move);
+        canvas.addEventListener('pointermove', move);
+        canvas.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          hero.style.removeProperty('--x');
+          hero.style.removeProperty('--y');
+        });
+        button.addEventListener('click', () => showFull(!hero.classList.contains('full')));
+        hero.parentElement.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') showFull(false);
+        });
+      }
+
+      // Canvas fallback for devices without WebGL.
+      function createScratchMask(canvas, redraw) {
+        const mask = document.createElement('canvas');
+        const pen = mask.getContext('2d');
+        let last = null;
+        let revealed = false;
+
+        function resize() {
+          const width = Math.max(1, Math.round(200 * canvas.clientWidth / canvas.clientHeight));
+          if (mask.width === width && mask.height === 200) return;
+          const copy = document.createElement('canvas');
+          copy.width = mask.width;
+          copy.height = mask.height;
+          copy.getContext('2d').drawImage(mask, 0, 0);
+          mask.width = width;
+          mask.height = 200;
+          pen.drawImage(copy, 0, 0, width, 200);
+          last = null;
+        }
+
+        function stroke(e) {
+          if (!e.isPrimary || revealed || !canvas.parentElement.hasAttribute('data-dragging')) return;
+          const x = e.offsetX * mask.width / canvas.clientWidth;
+          const y = e.offsetY * mask.height / canvas.clientHeight;
+          pen.lineWidth = 68;
+          pen.lineCap = 'round';
+          pen.filter = 'blur(4px)';
+          pen.beginPath();
+          if (last && e.type === 'pointermove') {
+            pen.moveTo(last.x, last.y);
+            pen.lineTo(x, y);
+            pen.stroke();
+          } else {
+            pen.arc(x, y, 34, 0, Math.PI * 2);
+            pen.fill();
+          }
+          last = { x, y };
+          redraw();
+        }
+
+        function toggle(show) {
+          revealed = show;
+          last = null;
+          pen.filter = 'none';
+          pen.clearRect(0, 0, mask.width, mask.height);
+          if (show) pen.fillRect(0, 0, mask.width, mask.height);
+          redraw();
+        }
+
+        resize();
+        canvas.addEventListener('pointermove', stroke);
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+          canvas.addEventListener(type, function () { last = null; });
+        });
+        bindLens(canvas, toggle);
+        return { mask, resize };
       }
 
       function createTearSurface(opts) {
@@ -3169,7 +3328,8 @@
         const loc = {
           uSky: gl.getUniformLocation(prog, 'uSky'),
           uUnder: gl.getUniformLocation(prog, 'uUnder'),
-          uHand: gl.getUniformLocation(prog, 'uHand'),
+          uScratch: gl.getUniformLocation(prog, 'uScratch'),
+          uStoreTears: gl.getUniformLocation(prog, 'uStoreTears'),
           uRes: gl.getUniformLocation(prog, 'uRes'),
           uAspect: gl.getUniformLocation(prog, 'uAspect'),
           uSkyAspect: gl.getUniformLocation(prog, 'uSkyAspect'),
@@ -3184,7 +3344,7 @@
 
         gl.uniform1i(loc.uSky, 0);
         gl.uniform1i(loc.uUnder, 1);
-        gl.uniform1i(loc.uHand, 2);
+        gl.uniform1i(loc.uScratch, 2);
         gl.uniform1f(loc.uMode, opts.mode);
 
         function uploadTexture(unit, img) {
@@ -3204,6 +3364,8 @@
           const tex = gl.createTexture();
           gl.activeTexture(gl.TEXTURE0 + unit);
           gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
@@ -3220,6 +3382,10 @@
         let openStartTime = null;
         let startTime = performance.now();
         let lastFrameTime = 0;
+
+        const scratch = opts.mode === 0;
+        let revealed = false;
+        let needsFrame = false;
 
         // Pointer & tears state
         let pointerTargetX = 0;
@@ -3238,8 +3404,12 @@
         const tearBuffer = new Float32Array(MAX_TEARS * 3);
 
         function resize() {
-          const rect = canvas.getBoundingClientRect();
-          const dpr = isSoftwareGl ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.5);
+          const rect = { width: canvas.clientWidth, height: canvas.clientHeight };
+          // Limit software rendering cost while the paper opens.
+          const density = Math.min(window.devicePixelRatio || 1, 1.5);
+          const dpr = !isSoftwareGl ? density : scratch
+            ? Math.min(density, Math.sqrt(900000 / (rect.width * rect.height)))
+            : 0.5;
           const w = Math.max(1, Math.round(rect.width * dpr));
           const h = Math.max(1, Math.round(rect.height * dpr));
           if (w !== width || h !== height) {
@@ -3247,13 +3417,18 @@
             height = h;
             canvas.width = w;
             canvas.height = h;
-            aspect = rect.width / Math.max(1, rect.height);
+            const nextAspect = rect.width / Math.max(1, rect.height);
+            if (scratch) {
+              for (const tr of tears) tr.x *= nextAspect / aspect;
+              lastDropX = lastDropY = null;
+            }
+            aspect = nextAspect;
             gl.viewport(0, 0, w, h);
           }
         }
 
         function eventToAspectCoords(clientX, clientY) {
-          const rect = canvas.getBoundingClientRect();
+          const rect = scratch ? { left: 0, top: 0, width: canvas.clientWidth, height: canvas.clientHeight } : canvas.getBoundingClientRect();
           const u = (clientX - rect.left) / Math.max(1, rect.width);
           const v = 1 - (clientY - rect.top) / Math.max(1, rect.height);
           return {
@@ -3267,18 +3442,21 @@
         function addTear(x, y, radius, life) {
           const now = performance.now() * 0.001;
           tears.push({ x: x, y: y, r: radius, born: now, life: life });
-          if (tears.length > MAX_TEARS) {
+          if (!scratch && tears.length > MAX_TEARS) {
             tears.shift();
           }
           canvas.dataset.tearCount = String(tears.length);
-          if (isSoftwareGl && ready && visible) {
+          if (scratch) {
+            needsFrame = true;
+            schedule();
+          } else if (isSoftwareGl && ready && visible) {
             renderFrame(performance.now());
             schedule();
           }
         }
 
         function handleMove(clientX, clientY) {
-          if (reducedMotion) return;
+          if (revealed || (reducedMotion && !scratch)) return;
           const pt = eventToAspectCoords(clientX, clientY);
           pointerTargetX = Math.max(-1, Math.min(1, pt.nx));
           pointerTargetY = Math.max(-1, Math.min(1, pt.ny));
@@ -3286,42 +3464,51 @@
           cursorPx = pt.x;
           cursorPy = pt.y;
 
-          if (opts.onFirstMove) {
-            opts.onFirstMove();
-          }
-
           if (lastDropX === null) {
             lastDropX = pt.x;
             lastDropY = pt.y;
-            addTear(pt.x, pt.y, 0.085 + Math.random() * 0.03, opts.tearLife);
+            addTear(pt.x, pt.y, (scratch ? 0.16 : 0.085) + Math.random() * 0.03, opts.tearLife);
           } else {
             const dx = pt.x - lastDropX;
             const dy = pt.y - lastDropY;
-            if (Math.hypot(dx, dy) >= 0.055) {
+            const distance = Math.hypot(dx, dy);
+            if (distance >= 0.055) {
+              // Fill gaps between distant pointer samples with the same irregular tears.
+              if (scratch) {
+                const steps = Math.ceil(distance / 0.1);
+                for (let i = 1; i < steps; i++) {
+                  addTear(lastDropX + dx * i / steps, lastDropY + dy * i / steps,
+                    0.16 + Math.random() * 0.03, opts.tearLife);
+                }
+              }
               lastDropX = pt.x;
               lastDropY = pt.y;
-              addTear(pt.x, pt.y, 0.085 + Math.random() * 0.03, opts.tearLife);
+              addTear(pt.x, pt.y, (scratch ? 0.16 : 0.085) + Math.random() * 0.03, opts.tearLife);
             }
           }
           if (isSoftwareGl && ready && visible) schedule();
         }
 
         function handleDown(clientX, clientY) {
-          if (reducedMotion) return;
+          if (revealed || (reducedMotion && !scratch)) return;
           const pt = eventToAspectCoords(clientX, clientY);
           cursorOver = true;
           cursorPx = pt.x;
           cursorPy = pt.y;
           lastDropX = pt.x;
           lastDropY = pt.y;
-          if (opts.onFirstMove) opts.onFirstMove();
           addTear(pt.x, pt.y, 0.17, 4.2);
         }
 
         canvas.addEventListener('pointermove', function (e) {
-          handleMove(e.clientX, e.clientY);
+          if (scratch && (!e.isPrimary || !canvas.parentElement.hasAttribute('data-dragging'))) return;
+          handleMove(scratch ? e.offsetX : e.clientX, scratch ? e.offsetY : e.clientY);
         });
         canvas.addEventListener('pointerdown', function (e) {
+          if (scratch) {
+            lastDropX = lastDropY = null;
+            return;
+          }
           handleDown(e.clientX, e.clientY);
         });
         canvas.addEventListener('pointerleave', function () {
@@ -3333,10 +3520,26 @@
           if (isSoftwareGl && ready && visible) schedule();
         });
         canvas.addEventListener('touchmove', function (e) {
-          if (e.touches && e.touches[0]) {
+          if (!scratch && e.touches && e.touches[0]) {
             handleMove(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: true });
+
+        if (scratch) {
+          function reset(show) {
+            if (!ready) return;
+            tears.length = 0;
+            canvas.dataset.tearCount = '0';
+            lastDropX = lastDropY = null;
+            revealed = show;
+            gl.activeTexture(gl.TEXTURE2);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+              new Uint8Array([show ? 255 : 0, 0, 0, 255]));
+            needsFrame = true;
+            schedule();
+          }
+          bindLens(canvas, reset);
+        }
 
         // Observe visibility so we only render while on screen
         if ('IntersectionObserver' in window) {
@@ -3346,7 +3549,7 @@
               if (visible && ready && openStartTime === null) {
                 openStartTime = performance.now();
               }
-              if (visible && ready && !reducedMotion) {
+              if (visible && ready && (scratch || !reducedMotion)) {
                 schedule();
               }
             });
@@ -3362,8 +3565,11 @@
         let rafId = 0;
         let lastOpenVal = 0;
         function schedule() {
-          if (rafId || !visible || !ready || reducedMotion) return;
-          if (isSoftwareGl) {
+          if (rafId || !visible || !ready) return;
+          if (scratch) {
+            if (!needsFrame) return;
+          } else if (reducedMotion) return;
+          if (isSoftwareGl && !scratch) {
             const active = lastOpenVal < 0.999 || tears.length > 0 || cursorRadius > 0.004 || cursorOver;
             if (!active) return;
             rafId = setTimeout(function () {
@@ -3404,18 +3610,44 @@
           const targetCurR = cursorOver && !reducedMotion ? 0.075 : 0.0;
           cursorRadius += (targetCurR - cursorRadius) * (1 - Math.exp(-14 * dt));
 
+          // The original shader only has 18 live slots. Save older tears at full
+          // size with that same shader, so a long stroke never erases its start.
+          needsFrame = false;
+          while (scratch && tears.length > MAX_TEARS) {
+            tearBuffer.fill(0);
+            const batch = tears.splice(0, MAX_TEARS / 2);
+            batch.forEach(function (tr, i) {
+              tearBuffer[i * 3] = tr.x;
+              tearBuffer[i * 3 + 1] = tr.y;
+              tearBuffer[i * 3 + 2] = tr.r;
+            });
+            gl.uniform1f(loc.uAspect, aspect);
+            gl.uniform3fv(loc.uTears, tearBuffer);
+            gl.uniform1i(loc.uStoreTears, 1);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            gl.activeTexture(gl.TEXTURE2);
+            gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, width, height, 0);
+            gl.uniform1i(loc.uStoreTears, 0);
+          }
+
           // Update tear uniform array
           tearBuffer.fill(0);
           let writeIdx = 0;
           for (let i = tears.length - 1; i >= 0; i--) {
             const tr = tears[i];
-            const env = tearEnvelope(nowSec - tr.born, tr.life);
+            // Stop at the peak of the original opening curve for the hero only.
+            const age = Math.max(0, nowSec - tr.born);
+            const peak = tr.life * 0.07;
+            const env = scratch && (reducedMotion || age >= peak) ? 1 : tearEnvelope(age, tr.life);
+            if (scratch && env < 1) needsFrame = true;
             if (env <= 0.0005 && (nowSec - tr.born) > tr.life * 0.1) {
               tears.splice(i, 1);
             } else if (writeIdx < MAX_TEARS) {
-              tearBuffer[writeIdx * 3] = tr.x;
-              tearBuffer[writeIdx * 3 + 1] = tr.y;
-              tearBuffer[writeIdx * 3 + 2] = tr.r * env;
+              // Merge the hero tears in the same order as the saved batches.
+              const slot = (scratch ? i : writeIdx) * 3;
+              tearBuffer[slot] = tr.x;
+              tearBuffer[slot + 1] = tr.y;
+              tearBuffer[slot + 2] = tr.r * env;
               writeIdx++;
             }
           }
@@ -3427,7 +3659,8 @@
           gl.uniform1f(loc.uTime, reducedMotion ? 0.0 : sec);
           gl.uniform1f(loc.uOpen, openVal);
           gl.uniform2f(loc.uPointer, pointerX, pointerY);
-          gl.uniform3f(loc.uCursor, cursorPx, cursorPy, cursorRadius);
+          // Each hero tear grows in place without a second, shrinking hover ring.
+          gl.uniform3f(loc.uCursor, cursorPx, cursorPy, scratch ? 0 : cursorRadius);
           gl.uniform3fv(loc.uTears, tearBuffer);
 
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -3442,7 +3675,6 @@
 
         // Load all required textures with anonymous cross-origin
         const loaders = [loadImage(opts.skyUrl), loadImage(opts.underUrl)];
-        if (opts.handUrl) loaders.push(loadImage(opts.handUrl));
 
         Promise.all(loaders).then(function (imgs) {
           const skyImg = imgs[0];
@@ -3452,11 +3684,7 @@
 
           uploadTexture(0, skyImg);
           uploadTexture(1, underImg);
-          if (imgs[2]) {
-            uploadTexture(2, imgs[2]);
-          } else {
-            uploadEmptyTexture(2);
-          }
+          uploadEmptyTexture(2);
 
           ready = true;
           canvas.dataset.ready = 'true';
@@ -3476,32 +3704,57 @@
       }
 
       /* ============================================================
-         INIT HERO SKY TEAR & DAY-TO-DUSK WEBGL SURFACES
+         INIT HERO SCRATCH CARD & DAY-TO-DUSK WEBGL SURFACES
          ============================================================ */
-      const heroHint = document.getElementById('heroHint');
-      let hintHidden = false;
+      function initHero() {
+        const heroCanvas = document.getElementById('heroCanvas');
+        const surface = createTearSurface({
+          canvas: heroCanvas,
+          mode: 0.0,
+          skyUrl: ASSETS.heroBefore,
+          underUrl: ASSETS.heroAfter,
+          tearLife: 2.0
+        });
 
-      createTearSurface({
-        canvas: document.getElementById('heroCanvas'),
-        mode: 0.0,
-        skyUrl: ASSETS.skyFull,
-        underUrl: ASSETS.heroHome,
-        handUrl: null,
-        tearLife: 2.8,
-        onFirstMove: function () {
-          if (!hintHidden) {
-            hintHidden = true;
-            heroHint.classList.add('hidden');
+        // Keep the comparison usable on devices without WebGL.
+        if (!surface) {
+          const canvas = heroCanvas.cloneNode();
+          heroCanvas.replaceWith(canvas);
+          canvas.style.display = 'block';
+          const ctx = canvas.getContext('2d');
+          const scratch = createScratchMask(canvas, draw);
+          const photo = new Image();
+          function draw() {
+            if (!photo.naturalWidth) return;
+            const scale = Math.max(canvas.width / photo.width, canvas.height / photo.height);
+            const w = photo.width * scale;
+            const h = photo.height * scale;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.drawImage(photo, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.drawImage(scratch.mask, 0, 0, canvas.width, canvas.height);
           }
+          function resize() {
+            scratch.resize();
+            canvas.width = canvas.clientWidth * Math.min(devicePixelRatio, 2);
+            canvas.height = canvas.clientHeight * Math.min(devicePixelRatio, 2);
+            draw();
+          }
+          photo.onload = function () {
+            resize();
+            canvas.dataset.ready = 'true';
+          };
+          photo.src = ASSETS.heroAfter;
+          window.addEventListener('resize', resize);
         }
-      });
+      }
 
+      initHero();
       createTearSurface({
         canvas: document.getElementById('nightCanvas'),
         mode: 1.0,
         skyUrl: ASSETS.duskDayVilla,
         underUrl: ASSETS.duskNightVilla,
-        handUrl: null,
         tearLife: 3.6
       });
     })();
