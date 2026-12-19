@@ -1108,67 +1108,89 @@
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows:
+        clamp(215px, 18.5vw, 270px)
+        clamp(215px, 18.5vw, 270px)
+        clamp(270px, 23vw, 355px)
+        clamp(215px, 18.5vw, 275px)
+        clamp(180px, 15.5vw, 228px);
+      gap: 12px;
       align-items: stretch;
     }
 
-    .pf-card {
+    .pf-card,
+    .pf-cta {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      background: var(--paper);
-      border: 1px solid rgba(15, 17, 21, 0.09);
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       padding: 0;
+      border: 0;
+      border-radius: 8px;
       text-align: left;
       overflow: hidden;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+      background: #16181e;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
 
     .pf-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(15, 17, 21, 0.2);
-      box-shadow: 0 14px 30px rgba(15, 17, 21, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 17, 21, 0.14);
     }
 
-    .pf-card.is-featured {
-      grid-column: span 2;
-      grid-row: span 2;
+    .pf-card:focus-visible,
+    .pf-cta:focus-visible,
+    .pf-split:focus-visible,
+    .pf-split-expand:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
-    .portfolio-grid[data-filtered="true"] .pf-card.is-featured {
+    /* Bento spans (All Work) */
+    .pf-card.is-hero { grid-column: span 7; grid-row: span 2; }
+    .pf-card.is-s5 { grid-column: span 5; }
+    .pf-card.is-s4 { grid-column: span 4; }
+    .pf-card.is-s3 { grid-column: span 3; }
+    .pf-card.is-s8 { grid-column: span 8; }
+    .pf-cta { grid-column: span 4; }
+
+    /* Clean balanced layouts when filtered */
+    .portfolio-grid[data-filtered="true"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-auto-rows: auto;
+      gap: 16px;
+    }
+    .portfolio-grid[data-filtered="true"][data-active-cat="interior"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .portfolio-grid[data-filtered="true"][data-active-cat="dusk"] {
+      grid-template-columns: minmax(0, 820px);
+    }
+    .portfolio-grid[data-filtered="true"] .pf-cta {
+      display: none;
+    }
+    .portfolio-grid[data-filtered="true"] .pf-card {
       grid-column: span 1;
       grid-row: span 1;
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+    .portfolio-grid[data-filtered="true"][data-active-cat="dusk"] .pf-card {
+      aspect-ratio: 3 / 2;
     }
 
     .pf-card.is-hidden {
       display: none;
     }
 
-    .pf-card-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #16181e;
-    }
-
-    .pf-card.is-featured .pf-card-media {
-      flex: 1 1 auto;
-      aspect-ratio: auto;
-      min-height: 360px;
-    }
-
-    .portfolio-grid[data-filtered="true"] .pf-card.is-featured .pf-card-media {
-      flex: 0 0 auto;
-      aspect-ratio: 4 / 3;
-      min-height: 0;
-    }
-
     .pf-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
       transition: transform 0.65s var(--ease);
     }
@@ -1177,51 +1199,341 @@
       transform: scale(1.035);
     }
 
-    .pf-card-cap {
-      padding: 14px 16px;
-      background: var(--paper);
-      border-top: 1px solid rgba(15, 17, 21, 0.07);
+    /* Full-bleed right-aligned overlay keeps bottom-left watermark clear */
+    .pf-ov {
+      position: absolute;
+      inset: 0;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--ink);
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 14px 16px;
+      background: linear-gradient(
+        to top,
+        rgba(10, 12, 16, 0.78) 0%,
+        rgba(10, 12, 16, 0.18) 44%,
+        transparent 74%
+      );
+      opacity: 0;
+      transition: opacity 0.28s var(--ease);
+      pointer-events: none;
+    }
+
+    .pf-card:hover .pf-ov,
+    .pf-card:focus-visible .pf-ov {
+      opacity: 1;
+    }
+
+    .pf-ov-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
     }
 
     .pf-card-name {
       font-family: var(--serif);
       font-weight: 400;
       font-size: 19px;
-      line-height: 1.2;
+      line-height: 1.15;
       letter-spacing: -0.02em;
-      color: var(--ink);
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .pf-card.is-hero .pf-card-name {
+      font-size: clamp(22px, 2vw, 28px);
     }
 
     .pf-card-cat {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      background: #f3f4f6;
-      padding: 5px 9px;
-      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* Interactive Before / After Split Cards (hero-inspired, compositor-only drag) */
+    .pf-split {
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y pinch-zoom;
+      contain: layout paint;
+    }
+
+    .pf-split:hover,
+    .pf-split[data-dragging] {
+      transform: none;
+      box-shadow: 0 10px 26px rgba(15, 17, 21, 0.12);
+    }
+
+    .pf-split img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transform: none;
+      transition: none;
+    }
+
+    .pf-split:hover img {
+      transform: none;
+    }
+
+    .pf-split-raw {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 var(--pos, 50%));
+      pointer-events: none;
+      will-change: clip-path;
+      transform: translateZ(0);
+      contain: strict;
+    }
+
+    .pf-split-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(
+        rgba(15, 17, 21, 0.44) 0%,
+        transparent 24%,
+        transparent 60%,
+        rgba(10, 12, 16, 0.68) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pf-split-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .pf-split-labels span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pf-split-labels span::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 100%;
+      border: 1px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .pf-split-labels .is-clean::before {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .pf-split.is-pos-drone img { object-position: center 36%; }
+    .pf-split.is-pos-subdivision img { object-position: center 68%; }
+
+    .pf-split-track {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+      transform: translate3d(var(--pos, 50%), 0, 0);
+    }
+
+    .pf-split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: #ffffff;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .pf-split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(38px, 3.2vw, 46px);
+      height: clamp(38px, 3.2vw, 46px);
+      padding: 9px;
+      transform: translate(-50%, -50%);
+      border-radius: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      display: block;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.25);
+      transition: scale 0.18s var(--ease);
+    }
+
+    .pf-split[data-dragging] .pf-split-knob {
+      scale: 1.08;
+    }
+
+    .pf-split-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pf-split-range:focus-visible + .pf-split-track .pf-split-knob {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .pf-split .pf-ov-text {
+      align-self: flex-end;
+      padding-right: 40px;
+    }
+
+    .pf-split-expand {
+      pointer-events: auto;
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(15, 17, 21, 0.72);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .pf-split-expand:hover {
+      background: rgba(15, 17, 21, 0.92);
+      transform: scale(1.06);
+    }
+
+    /* Editorial Studio CTA Tile */
+    .pf-cta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(22px, 2.4vw, 32px);
+      background: #0f1115;
+      color: #ffffff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pf-cta:hover {
+      background: #171a22;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 17, 21, 0.18);
+    }
+
+    .pf-cta-eyebrow {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .pf-cta-heading {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      max-width: 11ch;
+    }
+
+    .pf-cta-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .pf-cta-arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .pf-cta:hover .pf-cta-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    @media (hover: none) {
+      .pf-ov { opacity: 1; }
     }
 
     @media (max-width: 980px) {
       .portfolio-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        gap: 12px;
       }
-      .pf-card.is-featured {
+      .pf-card,
+      .pf-card.is-s5,
+      .pf-card.is-s4,
+      .pf-card.is-s3 {
+        grid-column: span 1;
+        grid-row: span 1;
+        aspect-ratio: 4 / 3;
+        height: auto;
+      }
+      .pf-card.is-hero,
+      .pf-card.is-s8,
+      .pf-card.pf-split {
         grid-column: span 2;
         grid-row: span 1;
-      }
-      .pf-card.is-featured .pf-card-media {
-        flex: 0 0 auto;
         aspect-ratio: 16 / 10;
-        min-height: 0;
+        height: auto;
       }
+      .pf-cta {
+        grid-column: span 2;
+        height: auto;
+        min-height: 180px;
+        gap: 18px;
+      }
+      .pf-cta-heading {
+        max-width: none;
+      }
+      .portfolio-grid[data-filtered="true"],
+      .portfolio-grid[data-filtered="true"][data-active-cat="interior"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .portfolio-grid[data-filtered="true"] .pf-card.pf-split {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+      }
+      .portfolio-grid[data-filtered="true"][data-active-cat="dusk"] {
+        grid-template-columns: 1fr;
+      }
+      .pf-ov { opacity: 1; }
     }
 
     /* Fullscreen Lightbox */
@@ -1313,21 +1625,6 @@
       max-height: 78vh;
       object-fit: contain;
       display: block;
-    }
-
-    @media (max-width: 960px) {
-      .pf-card,
-      .pf-card.is-wide {
-        grid-column: span 6;
-        aspect-ratio: 3 / 2;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .pf-card,
-      .pf-card.is-wide {
-        grid-column: span 12;
-      }
     }
 
     /* ============================================================
@@ -1689,15 +1986,30 @@
       .ps-state { font-size: 2.7cqw; }
       .ps-title { font-size: 4.5cqw; }
       .ps-spec { display: none; }
-      .portfolio-grid {
+      .portfolio-grid,
+      .portfolio-grid[data-filtered="true"],
+      .portfolio-grid[data-filtered="true"][data-active-cat="interior"],
+      .portfolio-grid[data-filtered="true"][data-active-cat="dusk"] {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
       }
-      .pf-card.is-featured {
+      .pf-card,
+      .pf-card.is-hero,
+      .pf-card.is-s8,
+      .pf-card.is-s5,
+      .pf-card.is-s4,
+      .pf-card.is-s3,
+      .pf-card.pf-split,
+      .portfolio-grid[data-filtered="true"] .pf-card.pf-split {
         grid-column: span 1;
-      }
-      .pf-card.is-featured .pf-card-media {
         aspect-ratio: 4 / 3;
+      }
+      .pf-card.pf-split {
+        aspect-ratio: 16 / 11;
+      }
+      .pf-cta {
+        grid-column: span 1;
+        min-height: 160px;
       }
       .portfolio-filters {
         display: grid;
@@ -1705,8 +2017,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .pf-btn { padding: 10px 3px; white-space: normal; min-height: 44px; }
-      .pf-card-name { font-size: 18px; }
-      .pf-card-cat { font-size: 10px; text-align: right; }
+      .pf-card-name { font-size: 17px; }
+      .pf-card-cat { font-size: 9.5px; }
       .lightbox { padding: 14px; }
       .lightbox-close, .modal-close { flex-shrink: 0; }
       .footer { padding: 24px 18px; }
@@ -1966,124 +2278,163 @@
           </div>
         </div>
 
-        <div class="portfolio-grid" id="portfolioGrid">
-          <button type="button" class="pf-card is-featured" data-cat="dusk" data-title="Twilight Residence #20" data-service="Day to Night" data-src="/cloudypictures-assets/portfolio/samples/sample-06.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-06.jpg" alt="Twilight exterior front view of home #20 with warm window glow and lamp post" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Twilight Residence #20</span>
-              <span class="pf-card-cat">Day to Night</span>
-            </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Cleared Estate Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg" alt="Clean aerial drone shot of suburban home with construction trucks and dirt removed" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Cleared Estate Aerial</span>
-              <span class="pf-card-cat">Drone Cleanup</span>
+        <div class="portfolio-grid" id="portfolioGrid" data-filtered="false" data-active-cat="all">
+          <!-- Row 1–2: Hero Twilight + Interior HDR Stack -->
+          <button type="button" class="pf-card is-hero" data-cat="dusk" data-title="Twilight Residence #20" data-service="Day to Night" data-src="/cloudypictures-assets/portfolio/samples/sample-06.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-06.jpg" alt="Twilight exterior front view of home #20 with warm window glow and lamp post" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Twilight Residence #20</span>
+                <span class="pf-card-cat">Day to Night</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="interior" data-title="Open Living &amp; Kitchen" data-service="Interior HDR &amp; Window Pull" data-src="/cloudypictures-assets/portfolio/samples/sample-08.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-08.jpg" alt="Open-concept living room with sectional sofa, fireplace, and kitchen island" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Open Living &amp; Kitchen</span>
-              <span class="pf-card-cat">Interior HDR</span>
-            </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="interior" data-title="Hearth &amp; Coffered Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/portfolio/samples/sample-09.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-09.jpg" alt="Living suite featuring white mantle fireplace, wall TV, and hardwood floors" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Hearth &amp; Coffered Lounge</span>
-              <span class="pf-card-cat">Flambient</span>
+          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Open Living &amp; Kitchen" data-service="Interior HDR &amp; Window Pull" data-src="/cloudypictures-assets/portfolio/samples/sample-08.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-08.jpg" alt="Open-concept living room with sectional sofa, fireplace, and kitchen island" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Open Living &amp; Kitchen</span>
+                <span class="pf-card-cat">Interior HDR</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="interior" data-title="Bright Granite Kitchen" data-service="Interior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-10.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-10.jpg" alt="White shaker cabinet kitchen with granite island, pendant lights, and barstools" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Bright Granite Kitchen</span>
-              <span class="pf-card-cat">Interior HDR</span>
-            </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Neighborhood Corner Drone" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-01.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-01.jpg" alt="Drone aerial view of brown Craftsman-style home and curved neighborhood sidewalk" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Neighborhood Corner Drone</span>
-              <span class="pf-card-cat">Aerial Drone</span>
+          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Bright Granite Kitchen" data-service="Interior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-10.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-10.jpg" alt="White shaker cabinet kitchen with granite island, pendant lights, and barstools" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Bright Granite Kitchen</span>
+                <span class="pf-card-cat">Interior HDR</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Horizon Subdivision Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg" alt="Wide aerial drone panorama of residential street with construction vehicles removed" loading="lazy" />
+          <!-- Row 3: Studio CTA + Live Drone Site Cleanup Slider -->
+          <button type="button" class="pf-cta" data-open-modal="trial">
+            <span class="pf-cta-eyebrow">Turnaround</span>
+            <span class="pf-cta-heading">12–24h hand&#8209;edited delivery.</span>
+            <span class="pf-cta-foot">
+              <span>Get a free trial edit</span>
+              <span class="pf-cta-arrow" aria-hidden="true">&#8599;</span>
+            </span>
+          </button>
+
+          <div class="pf-card pf-split is-s8 is-pos-drone" style="--pos: 52%;" data-split-init="52" data-cat="exterior" data-title="Cleared Estate Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg" alt="Clean aerial drone shot of suburban home with construction trucks and dirt removed" draggable="false" decoding="async" loading="lazy" />
+            <div class="pf-split-raw" aria-hidden="true">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-02.jpg" alt="" draggable="false" decoding="async" loading="lazy" />
             </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Horizon Subdivision Aerial</span>
-              <span class="pf-card-cat">Drone Cleanup</span>
+            <div class="pf-split-overlay" aria-hidden="true">
+              <div class="pf-split-labels">
+                <span class="is-clean">Clean</span>
+                <span class="is-raw">Raw</span>
+              </div>
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Drone Site Cleanup</span>
+                <span class="pf-card-cat">Slide to compare</span>
+              </div>
+            </div>
+            <input class="pf-split-range" type="range" min="4" max="96" step="0.5" value="52" aria-label="Compare clean edit and raw photo for Drone Site Cleanup" />
+            <div class="pf-split-track" aria-hidden="true">
+              <div class="pf-split-line">
+                <svg class="pf-split-knob" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M11 10l-6 6 6 6m10-12 6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+            <button type="button" class="pf-split-expand" aria-label="Open Drone Site Cleanup in full screen">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Row 4: Live Subdivision Cleanup Slider + Sunroom + Lounge -->
+          <div class="pf-card pf-split is-s5 is-pos-subdivision" style="--pos: 42%;" data-split-init="42" data-cat="exterior" data-title="Horizon Subdivision Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg" alt="Wide aerial drone panorama of residential street with construction vehicles removed" draggable="false" decoding="async" loading="lazy" />
+            <div class="pf-split-raw" aria-hidden="true">
+              <img src="/cloudypictures-assets/portfolio/samples/sample-03.jpg" alt="" draggable="false" decoding="async" loading="lazy" />
+            </div>
+            <div class="pf-split-overlay" aria-hidden="true">
+              <div class="pf-split-labels">
+                <span class="is-clean">Clean</span>
+                <span class="is-raw">Raw</span>
+              </div>
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Subdivision Cleanup</span>
+                <span class="pf-card-cat">Slide to compare</span>
+              </div>
+            </div>
+            <input class="pf-split-range" type="range" min="4" max="96" step="0.5" value="42" aria-label="Compare clean edit and raw photo for Subdivision Cleanup" />
+            <div class="pf-split-track" aria-hidden="true">
+              <div class="pf-split-line">
+                <svg class="pf-split-knob" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M11 10l-6 6 6 6m10-12 6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+            <button type="button" class="pf-split-expand" aria-label="Open Subdivision Cleanup in full screen">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="pf-card is-s4" data-cat="interior" data-title="Screened Sunroom Patio" data-service="Indoor-Outdoor HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-11.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-11.jpg" alt="Screened-in porch dining lounge with string lights and clear backyard window pull" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Screened Sunroom Patio</span>
+                <span class="pf-card-cat">Sunroom HDR</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Poolside Yard Aerial" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-04.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-04.jpg" alt="Overhead drone shot of fenced backyard with pool and neighboring homes" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Poolside Yard Aerial</span>
-              <span class="pf-card-cat">Aerial Drone</span>
-            </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Ridgeview Aerial Overview" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-05.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-05.jpg" alt="Elevated drone view overlooking residential cul-de-sac and wooded treeline" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Ridgeview Aerial Overview</span>
-              <span class="pf-card-cat">Aerial Drone</span>
+          <button type="button" class="pf-card is-s3" data-cat="interior" data-title="Hearth &amp; Coffered Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/portfolio/samples/sample-09.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-09.jpg" alt="Living suite featuring white mantle fireplace, wall TV, and hardwood floors" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Hearth &amp; Coffered Lounge</span>
+                <span class="pf-card-cat">Flambient</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Daylight Front Elevation" data-service="Exterior HDR &amp; Sky" data-src="/cloudypictures-assets/portfolio/samples/sample-07.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-07.jpg" alt="Daytime front exterior of home #20 with crisp lawn and balanced blue sky" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Daylight Front Elevation</span>
-              <span class="pf-card-cat">Exterior HDR</span>
-            </div>
-          </button>
-
-          <button type="button" class="pf-card" data-cat="interior" data-title="Screened Sunroom Patio" data-service="Indoor-Outdoor HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-11.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-11.jpg" alt="Screened-in porch dining lounge with string lights and clear backyard window pull" loading="lazy" />
-            </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Screened Sunroom Patio</span>
-              <span class="pf-card-cat">Sunroom HDR</span>
+          <!-- Row 5: Exterior & Aerial Strip -->
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Daylight Front Elevation" data-service="Exterior HDR &amp; Sky" data-src="/cloudypictures-assets/portfolio/samples/sample-07.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-07.jpg" alt="Daytime front exterior of home #20 with crisp lawn and balanced blue sky" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Daylight Front Elevation</span>
+                <span class="pf-card-cat">Exterior HDR</span>
+              </div>
             </div>
           </button>
 
-          <button type="button" class="pf-card" data-cat="exterior" data-title="Stone Terrace &amp; Lawn" data-service="Exterior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-12.jpg">
-            <div class="pf-card-media">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-12.jpg" alt="Backyard paver patio with Adirondack chairs, manicured lawn, and black fence" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Stone Terrace &amp; Lawn" data-service="Exterior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-12.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-12.jpg" alt="Backyard paver patio with Adirondack chairs, manicured lawn, and black fence" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Stone Terrace &amp; Lawn</span>
+                <span class="pf-card-cat">Exterior HDR</span>
+              </div>
             </div>
-            <div class="pf-card-cap">
-              <span class="pf-card-name">Stone Terrace &amp; Lawn</span>
-              <span class="pf-card-cat">Exterior HDR</span>
+          </button>
+
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Neighborhood Corner Drone" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-01.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-01.jpg" alt="Drone aerial view of brown Craftsman-style home and curved neighborhood sidewalk" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Neighborhood Corner Drone</span>
+                <span class="pf-card-cat">Aerial Drone</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Poolside Yard Aerial" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-04.jpg">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-04.jpg" alt="Overhead drone shot of fenced backyard with pool and neighboring homes" loading="lazy" />
+            <div class="pf-ov">
+              <div class="pf-ov-text">
+                <span class="pf-card-name">Poolside Yard Aerial</span>
+                <span class="pf-card-cat">Aerial Drone</span>
+              </div>
             </div>
           </button>
         </div>
@@ -2453,9 +2804,10 @@
 
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const cat = btn.getAttribute('data-filter');
+          const cat = btn.getAttribute('data-filter') || 'all';
           if (portfolioGrid) {
             portfolioGrid.setAttribute('data-filtered', cat === 'all' ? 'false' : 'true');
+            portfolioGrid.setAttribute('data-active-cat', cat);
           }
           filterBtns.forEach(function (b) {
             b.setAttribute('aria-pressed', String(b === btn));
@@ -2467,15 +2819,109 @@
         });
       });
 
+      function openCardLightbox(card) {
+        const img = card.querySelector('img');
+        openLightbox(
+          card.getAttribute('data-src') || (img ? img.src : ''),
+          card.getAttribute('data-title') || 'Cloudy Pictures',
+          card.getAttribute('data-service') || 'Real Estate Retouch',
+          img ? img.alt : ''
+        );
+      }
+
       portfolioCards.forEach(function (card) {
+        if (card.classList.contains('pf-split')) {
+          const rawLayer = card.querySelector('.pf-split-raw');
+          const track = card.querySelector('.pf-split-track');
+          const range = card.querySelector('.pf-split-range');
+          const expandBtn = card.querySelector('.pf-split-expand');
+
+          let activePointerId = null;
+          let dragRect = null;
+          let pendingPct = parseFloat(card.getAttribute('data-split-init') || '50');
+          let lastPct = pendingPct;
+          let rafId = 0;
+
+          const paintPos = function (pct) {
+            if (rawLayer) rawLayer.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+            if (track) track.style.transform = 'translate3d(' + pct + '%, 0, 0)';
+            lastPct = pct;
+          };
+
+          const commitAria = function (pct) {
+            const rounded = Math.round(pct);
+            if (range) {
+              range.value = String(pct);
+              range.setAttribute('aria-valuetext', rounded + '% clean edit, ' + (100 - rounded) + '% raw photo');
+            }
+          };
+
+          const schedulePct = function (clientX) {
+            if (!dragRect || !dragRect.width) return;
+            const raw = ((clientX - dragRect.left) / dragRect.width) * 100;
+            pendingPct = Math.max(4, Math.min(96, Math.round(raw * 100) / 100));
+            if (rafId) return;
+            rafId = requestAnimationFrame(function () {
+              rafId = 0;
+              paintPos(pendingPct);
+            });
+          };
+
+          paintPos(pendingPct);
+          commitAria(pendingPct);
+
+          if (range) {
+            range.addEventListener('input', function () {
+              const val = Math.max(4, Math.min(96, parseFloat(range.value) || 50));
+              pendingPct = val;
+              paintPos(val);
+              commitAria(val);
+            });
+          }
+
+          if (expandBtn) {
+            expandBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              openCardLightbox(card);
+            });
+          }
+
+          card.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('.pf-split-expand')) return;
+            if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+            activePointerId = e.pointerId;
+            dragRect = card.getBoundingClientRect();
+            card.setAttribute('data-dragging', '');
+            try { card.setPointerCapture(e.pointerId); } catch (_) {}
+            schedulePct(e.clientX);
+          });
+
+          card.addEventListener('pointermove', function (e) {
+            if (activePointerId !== e.pointerId || !e.isPrimary) return;
+            schedulePct(e.clientX);
+          });
+
+          const endDrag = function (e) {
+            if (activePointerId !== e.pointerId) return;
+            activePointerId = null;
+            dragRect = null;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+            paintPos(pendingPct);
+            commitAria(lastPct);
+            card.removeAttribute('data-dragging');
+          };
+
+          card.addEventListener('pointerup', endDrag);
+          card.addEventListener('pointercancel', endDrag);
+          card.addEventListener('lostpointercapture', endDrag);
+          return;
+        }
+
         card.addEventListener('click', function () {
-          const img = card.querySelector('img');
-          openLightbox(
-            card.getAttribute('data-src') || (img ? img.src : ''),
-            card.getAttribute('data-title') || 'Cloudy Pictures',
-            card.getAttribute('data-service') || 'Real Estate Retouch',
-            img ? img.alt : ''
-          );
+          openCardLightbox(card);
         });
       });
 
