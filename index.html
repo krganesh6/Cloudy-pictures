@@ -11,9 +11,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/cloudypictures-assets/favicon.ico" />
   <link rel="apple-touch-icon" href="/cloudypictures-assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/cloudypictures-assets/generated/before-twilight-villa-mob.webp" as="image" media="(max-width: 800px)" fetchpriority="high" />
+  <link rel="preload" href="/cloudypictures-assets/generated/before-twilight-villa.webp" as="image" media="(min-width: 801px)" fetchpriority="high" />
   <link rel="stylesheet" href="/src/studio.css" />
   <link rel="stylesheet" href="/src/hero-variations.css" />
   <script type="module" src="/src/hero-variations.js"></script>
@@ -40,10 +41,10 @@
     :root {
       --sans: 'Inter Tight', "Helvetica Neue", Arial, sans-serif;
       --serif: 'Newsreader', "Iowan Old Style", Georgia, serif;
-      --blue: #FF5A1F;
-      --blue-hover: #E04810;
+      --blue: #D1420F;
+      --blue-hover: #B4370B;
       --ink: #14161c;
-      --muted: #6f7480;
+      --muted: #555b67;
       --line: #e6e7ea;
       --paper: #ffffff;
       --ease: cubic-bezier(.2, .8, .2, 1);
@@ -107,7 +108,7 @@
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      background: #202528 url("/cloudypictures-assets/generated/before-twilight-villa.jpg") center / cover;
+      background: #202528 url("/cloudypictures-assets/generated/before-twilight-villa.webp") center / cover;
       color: white;
       user-select: none;
       -webkit-user-select: none;
@@ -123,8 +124,12 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: url("/cloudypictures-assets/portfolio/portfolio-6.jpg") center / cover;
+      background: url("/cloudypictures-assets/portfolio/portfolio-6.webp") center / cover;
       clip-path: circle(var(--radius) at var(--x) var(--y));
+    }
+    @media (max-width: 800px) {
+      .hero { background-image: url("/cloudypictures-assets/generated/before-twilight-villa-mob.webp"); }
+      .lens-image { background-image: url("/cloudypictures-assets/portfolio/portfolio-6-mob.webp"); }
     }
     .viewfinder {
       position: absolute;
@@ -710,9 +715,9 @@
       --d-muted: #8B9098;
       --d-code: #7A7F88;
       --d-comment: #B3B8BF;
-      --d-hot: #FF5A1F;
+      --d-hot: #D1420F;
       --d-hot-soft: #FFE1D3;
-      --d-sans: "Inter", system-ui, sans-serif;
+      --d-sans: "Inter Tight", system-ui, sans-serif;
       --d-serif: "Newsreader", Georgia, serif;
       --d-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
       --d-cw: min(46vw, 680px);
@@ -798,7 +803,7 @@
 
     .d-cta:hover {
       transform: translateY(-2px);
-      background: #eb4e15;
+      background: #B4370B;
     }
 
     /* Belt & 3 stacked layers */
@@ -927,7 +932,7 @@
 
     .d-pill-pct {
       background: var(--d-hot-soft);
-      color: #D9430F;
+      color: #9E2E08;
       font-size: 11px;
       padding: 0 12px 0 10px;
       display: inline-flex;
@@ -2090,7 +2095,7 @@
     <header class="studio" id="intro">
       <div class="studio-bar">
         <a class="studio-brand" href="#intro" aria-label="Cloudy Pictures home">
-          <img src="/cloudypictures-assets/logo.png" alt="" />
+          <img src="/cloudypictures-assets/logo.webp" alt="" width="120" height="60" />
           Cloudy Pictures
         </a>
         <nav id="studioLinks" aria-label="Main">
@@ -2212,8 +2217,12 @@
           <img
             class="statues-img"
             id="statuesImg"
-            src="/cloudypictures-assets/portfolio/portfolio-1.jpg"
+            src="/cloudypictures-assets/portfolio/portfolio-1.webp"
             alt="Cloudy Pictures HDR retouched luxury living room with coffered ceiling"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
           />
 
           <div class="chart-card" id="chartCard" data-testid="chart-card">
@@ -2280,8 +2289,8 @@
 
         <div class="portfolio-grid" id="portfolioGrid" data-filtered="false" data-active-cat="all">
           <!-- Row 1–2: Hero Twilight + Interior HDR Stack -->
-          <button type="button" class="pf-card is-hero" data-cat="dusk" data-title="Twilight Residence #20" data-service="Day to Night" data-src="/cloudypictures-assets/portfolio/samples/sample-06.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-06.jpg" alt="Twilight exterior front view of home #20 with warm window glow and lamp post" loading="lazy" />
+          <button type="button" class="pf-card is-hero" data-cat="dusk" data-title="Twilight Residence #20" data-service="Day to Night" data-src="/cloudypictures-assets/portfolio/samples/sample-06.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-06.webp" alt="Twilight exterior front view of home #20 with warm window glow and lamp post" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Twilight Residence #20</span>
@@ -2290,8 +2299,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Open Living &amp; Kitchen" data-service="Interior HDR &amp; Window Pull" data-src="/cloudypictures-assets/portfolio/samples/sample-08.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-08.jpg" alt="Open-concept living room with sectional sofa, fireplace, and kitchen island" loading="lazy" />
+          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Open Living &amp; Kitchen" data-service="Interior HDR &amp; Window Pull" data-src="/cloudypictures-assets/portfolio/samples/sample-08.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-08.webp" alt="Open-concept living room with sectional sofa, fireplace, and kitchen island" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Open Living &amp; Kitchen</span>
@@ -2300,8 +2309,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Bright Granite Kitchen" data-service="Interior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-10.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-10.jpg" alt="White shaker cabinet kitchen with granite island, pendant lights, and barstools" loading="lazy" />
+          <button type="button" class="pf-card is-s5" data-cat="interior" data-title="Bright Granite Kitchen" data-service="Interior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-10.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-10.webp" alt="White shaker cabinet kitchen with granite island, pendant lights, and barstools" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Bright Granite Kitchen</span>
@@ -2320,10 +2329,10 @@
             </span>
           </button>
 
-          <div class="pf-card pf-split is-s8 is-pos-drone" style="--pos: 52%;" data-split-init="52" data-cat="exterior" data-title="Cleared Estate Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg" alt="Clean aerial drone shot of suburban home with construction trucks and dirt removed" draggable="false" decoding="async" loading="lazy" />
+          <div class="pf-card pf-split is-s8 is-pos-drone" style="--pos: 52%;" data-split-init="52" data-cat="exterior" data-title="Cleared Estate Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-02-clean.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-02-clean.webp" alt="Clean aerial drone shot of suburban home with construction trucks and dirt removed" draggable="false" decoding="async" loading="lazy" />
             <div class="pf-split-raw" aria-hidden="true">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-02.jpg" alt="" draggable="false" decoding="async" loading="lazy" />
+              <img src="/cloudypictures-assets/portfolio/samples/sample-02.webp" alt="" draggable="false" decoding="async" loading="lazy" />
             </div>
             <div class="pf-split-overlay" aria-hidden="true">
               <div class="pf-split-labels">
@@ -2349,10 +2358,10 @@
           </div>
 
           <!-- Row 4: Live Subdivision Cleanup Slider + Sunroom + Lounge -->
-          <div class="pf-card pf-split is-s5 is-pos-subdivision" style="--pos: 42%;" data-split-init="42" data-cat="exterior" data-title="Horizon Subdivision Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg" alt="Wide aerial drone panorama of residential street with construction vehicles removed" draggable="false" decoding="async" loading="lazy" />
+          <div class="pf-card pf-split is-s5 is-pos-subdivision" style="--pos: 42%;" data-split-init="42" data-cat="exterior" data-title="Horizon Subdivision Aerial" data-service="Drone Object Removal" data-src="/cloudypictures-assets/portfolio/samples/sample-03-clean.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-03-clean.webp" alt="Wide aerial drone panorama of residential street with construction vehicles removed" draggable="false" decoding="async" loading="lazy" />
             <div class="pf-split-raw" aria-hidden="true">
-              <img src="/cloudypictures-assets/portfolio/samples/sample-03.jpg" alt="" draggable="false" decoding="async" loading="lazy" />
+              <img src="/cloudypictures-assets/portfolio/samples/sample-03.webp" alt="" draggable="false" decoding="async" loading="lazy" />
             </div>
             <div class="pf-split-overlay" aria-hidden="true">
               <div class="pf-split-labels">
@@ -2377,8 +2386,8 @@
             </button>
           </div>
 
-          <button type="button" class="pf-card is-s4" data-cat="interior" data-title="Screened Sunroom Patio" data-service="Indoor-Outdoor HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-11.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-11.jpg" alt="Screened-in porch dining lounge with string lights and clear backyard window pull" loading="lazy" />
+          <button type="button" class="pf-card is-s4" data-cat="interior" data-title="Screened Sunroom Patio" data-service="Indoor-Outdoor HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-11.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-11.webp" alt="Screened-in porch dining lounge with string lights and clear backyard window pull" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Screened Sunroom Patio</span>
@@ -2387,8 +2396,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s3" data-cat="interior" data-title="Hearth &amp; Coffered Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/portfolio/samples/sample-09.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-09.jpg" alt="Living suite featuring white mantle fireplace, wall TV, and hardwood floors" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="interior" data-title="Hearth &amp; Coffered Lounge" data-service="Flambient Retouch" data-src="/cloudypictures-assets/portfolio/samples/sample-09.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-09.webp" alt="Living suite featuring white mantle fireplace, wall TV, and hardwood floors" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Hearth &amp; Coffered Lounge</span>
@@ -2398,8 +2407,8 @@
           </button>
 
           <!-- Row 5: Exterior & Aerial Strip -->
-          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Daylight Front Elevation" data-service="Exterior HDR &amp; Sky" data-src="/cloudypictures-assets/portfolio/samples/sample-07.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-07.jpg" alt="Daytime front exterior of home #20 with crisp lawn and balanced blue sky" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Daylight Front Elevation" data-service="Exterior HDR &amp; Sky" data-src="/cloudypictures-assets/portfolio/samples/sample-07.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-07.webp" alt="Daytime front exterior of home #20 with crisp lawn and balanced blue sky" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Daylight Front Elevation</span>
@@ -2408,8 +2417,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Stone Terrace &amp; Lawn" data-service="Exterior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-12.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-12.jpg" alt="Backyard paver patio with Adirondack chairs, manicured lawn, and black fence" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Stone Terrace &amp; Lawn" data-service="Exterior HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-12.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-12.webp" alt="Backyard paver patio with Adirondack chairs, manicured lawn, and black fence" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Stone Terrace &amp; Lawn</span>
@@ -2418,8 +2427,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Neighborhood Corner Drone" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-01.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-01.jpg" alt="Drone aerial view of brown Craftsman-style home and curved neighborhood sidewalk" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Neighborhood Corner Drone" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-01.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-01.webp" alt="Drone aerial view of brown Craftsman-style home and curved neighborhood sidewalk" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Neighborhood Corner Drone</span>
@@ -2428,8 +2437,8 @@
             </div>
           </button>
 
-          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Poolside Yard Aerial" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-04.jpg">
-            <img src="/cloudypictures-assets/portfolio/samples/sample-04.jpg" alt="Overhead drone shot of fenced backyard with pool and neighboring homes" loading="lazy" />
+          <button type="button" class="pf-card is-s3" data-cat="exterior" data-title="Poolside Yard Aerial" data-service="Aerial Drone HDR" data-src="/cloudypictures-assets/portfolio/samples/sample-04.webp">
+            <img src="/cloudypictures-assets/portfolio/samples/sample-04.webp" alt="Overhead drone shot of fenced backyard with pool and neighboring homes" loading="lazy" />
             <div class="pf-ov">
               <div class="pf-ov-text">
                 <span class="pf-card-name">Poolside Yard Aerial</span>
@@ -2459,7 +2468,7 @@
     <!-- FOOTER -->
     <footer class="footer">
       <span class="brand-mark-wrap">
-        <img class="brand-logo-img" src="/cloudypictures-assets/logo.png" alt="Cloudy Pictures" style="height: 18px;" />
+        <img class="brand-logo-img" src="/cloudypictures-assets/logo.webp" alt="Cloudy Pictures" width="120" height="60" style="height: 18px;" />
         <span>© 2026 Cloudy Pictures · Tamilnadu, India</span>
       </span>
       <div class="footer-links">
@@ -2510,11 +2519,12 @@
       /* ============================================================
          CLOUDY PICTURES ASSETS & SERVICES DATA
          ============================================================ */
+      const isMobileHero = window.matchMedia('(max-width: 800px)').matches;
       const ASSETS = {
-        heroBefore: '/cloudypictures-assets/generated/before-twilight-villa.jpg',
-        heroAfter: '/cloudypictures-assets/portfolio/portfolio-6.jpg',
-        duskDayVilla: '/cloudypictures-assets/generated/before-twilight-villa.jpg',
-        duskNightVilla: '/cloudypictures-assets/portfolio/portfolio-6.jpg'
+        heroBefore: isMobileHero ? '/cloudypictures-assets/generated/before-twilight-villa-mob.webp' : '/cloudypictures-assets/generated/before-twilight-villa.webp',
+        heroAfter: isMobileHero ? '/cloudypictures-assets/portfolio/portfolio-6-mob.webp' : '/cloudypictures-assets/portfolio/portfolio-6.webp',
+        duskDayVilla: isMobileHero ? '/cloudypictures-assets/generated/before-twilight-villa-mob.webp' : '/cloudypictures-assets/generated/before-twilight-villa.webp',
+        duskNightVilla: isMobileHero ? '/cloudypictures-assets/portfolio/portfolio-6-mob.webp' : '/cloudypictures-assets/portfolio/portfolio-6.webp'
       };
 
       const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -2524,7 +2534,7 @@
           name: 'HDR & Flambient',
           heading: 'Balanced light in every room',
           paragraph: 'Multi-bracket HDR and flash-ambient blending that keeps interior walls color-true while pulling crisp blue skies and garden views through every window.',
-          image: '/cloudypictures-assets/portfolio/portfolio-1.jpg',
+          image: '/cloudypictures-assets/portfolio/portfolio-1.webp',
           imageAlt: 'Cloudy Pictures HDR retouched luxury living room with coffered ceiling',
           items: [
             { label: 'HDR Blending', icon: 'insights', desc: 'Hand-masked multi-exposure merges with zero haloing' },
@@ -2541,7 +2551,7 @@
           name: 'Day to Dusk',
           heading: 'Turn grey skies into golden hour',
           paragraph: 'Overcast afternoon exteriors transformed into glowing twilight listings with realistic sky gradients, warm window illumination, and pool reflections.',
-          image: '/cloudypictures-assets/slide/slide-1.jpg',
+          image: '/cloudypictures-assets/slide/slide-1.webp',
           imageAlt: 'Twilight luxury home edited by Cloudy Pictures with warm window glow',
           items: [
             { label: 'Twilight Skies', icon: 'forecasts', desc: 'Natural sunset gradients matched to horizon light' },
@@ -2558,7 +2568,7 @@
           name: 'Virtual Staging',
           heading: 'Furnish vacant spaces cleanly',
           paragraph: 'Photorealistic architectural furniture, rugs, and lighting matched to floor perspective and shadows — plus seamless decluttering for occupied homes.',
-          image: '/cloudypictures-assets/portfolio/portfolio-9.jpg',
+          image: '/cloudypictures-assets/portfolio/portfolio-9.webp',
           imageAlt: 'Waterfront penthouse living room furnished and HDR-retouched by Cloudy Pictures',
           items: [
             { label: 'Empty to Staged', icon: 'sequences', desc: 'Modern, coastal or luxury layouts matched to room scale' },
@@ -2575,7 +2585,7 @@
           name: 'Exterior & 360°',
           heading: 'Curb appeal and virtual tours',
           paragraph: 'Blue-sky swaps, lush lawn recovery, driveway cleanup, and nadir-patched 360° equirectangular panoramas delivered ready for MLS upload.',
-          image: '/cloudypictures-assets/portfolio/portfolio-7.jpg',
+          image: '/cloudypictures-assets/portfolio/portfolio-7.webp',
           imageAlt: 'Brick luxury estate with turquoise pool and manicured hedges edited by Cloudy Pictures',
           items: [
             { label: 'Sky Replacement', icon: 'calendar', desc: 'Overcast skies replaced with balanced sunlit clouds' },
@@ -3141,8 +3151,8 @@
             category: 'Drone Object Removal',
             beforeSpec: 'Aerial · Trucks & Dirt',
             afterSpec: 'Clean · Lawn Restored',
-            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-02.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/samples/sample-02-clean.jpg'
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-02.webp',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-02-clean.webp'
           },
           {
             id: 'day-to-night-front',
@@ -3150,8 +3160,8 @@
             category: 'Day to Night',
             beforeSpec: 'Daylight · Front Shot',
             afterSpec: 'Night · Warm Glow',
-            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-07.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/samples/sample-06.jpg'
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-07.webp',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-06.webp'
           },
           {
             id: 'drone-street-cleanup',
@@ -3159,8 +3169,8 @@
             category: 'Aerial Cleanup',
             beforeSpec: 'Aerial · Construction',
             afterSpec: 'Clean · Street & Lawn',
-            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-03.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/samples/sample-03-clean.jpg'
+            beforeImg: '/cloudypictures-assets/portfolio/samples/sample-03.webp',
+            afterImg: '/cloudypictures-assets/portfolio/samples/sample-03-clean.webp'
           },
           {
             id: 'hdr-living',
@@ -3168,8 +3178,8 @@
             category: 'HDR Blending',
             beforeSpec: 'RAW · Flat Exposure',
             afterSpec: 'HDR · Window & Color',
-            beforeImg: '/cloudypictures-assets/before-1.jpeg',
-            afterImg: '/cloudypictures-assets/after-1.jpeg'
+            beforeImg: '/cloudypictures-assets/before-1.webp',
+            afterImg: '/cloudypictures-assets/after-1.webp'
           },
           {
             id: 'day-to-dusk',
@@ -3177,8 +3187,8 @@
             category: 'Day to Dusk',
             beforeSpec: 'Overcast · 2:15 PM',
             afterSpec: 'Twilight · Window Glow',
-            beforeImg: '/cloudypictures-assets/generated/before-day-to-dusk.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/portfolio-3.jpg'
+            beforeImg: '/cloudypictures-assets/generated/before-day-to-dusk.webp',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-3.webp'
           },
           {
             id: 'virtual-staging',
@@ -3186,8 +3196,8 @@
             category: 'Virtual Staging',
             beforeSpec: 'Vacant · Unfurnished',
             afterSpec: 'Staged · Full Suite',
-            beforeImg: '/cloudypictures-assets/generated/before-virtual-staging.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/portfolio-4.jpg'
+            beforeImg: '/cloudypictures-assets/generated/before-virtual-staging.webp',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-4.webp'
           },
           {
             id: 'object-removal',
@@ -3195,8 +3205,8 @@
             category: 'Object Removal',
             beforeSpec: 'Occupied · Cluttered',
             afterSpec: 'Clean · Decluttered',
-            beforeImg: '/cloudypictures-assets/generated/before-object-removal.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/portfolio-2.jpg'
+            beforeImg: '/cloudypictures-assets/generated/before-object-removal.webp',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-2.webp'
           },
           {
             id: 'flambient',
@@ -3204,8 +3214,8 @@
             category: 'Flambient Retouch',
             beforeSpec: 'RAW · Color Cast',
             afterSpec: 'Flambient · Balanced',
-            beforeImg: '/cloudypictures-assets/generated/before-flambient.jpg',
-            afterImg: '/cloudypictures-assets/portfolio/portfolio-5.jpg'
+            beforeImg: '/cloudypictures-assets/generated/before-flambient.webp',
+            afterImg: '/cloudypictures-assets/portfolio/portfolio-5.webp'
           },
           {
             id: 'hdr-kitchen',
@@ -3213,8 +3223,8 @@
             category: 'HDR Blending',
             beforeSpec: 'RAW · Blown Windows',
             afterSpec: 'HDR · Window Pull',
-            beforeImg: '/cloudypictures-assets/before-2.jpeg',
-            afterImg: '/cloudypictures-assets/after-2.jpeg'
+            beforeImg: '/cloudypictures-assets/before-2.webp',
+            afterImg: '/cloudypictures-assets/after-2.webp'
           }
         ];
 
@@ -3230,7 +3240,7 @@
           beforeCard.className = 'd-card d-card-before' + demoCls;
           beforeCard.setAttribute('data-pair-id', item.id);
           beforeCard.innerHTML =
-            '<img class="ps-photo" src="' + item.beforeImg + '" alt="' + item.title + ' — Before edit" loading="eager" decoding="async" />' +
+            '<img class="ps-photo" src="' + item.beforeImg + '" alt="' + item.title + ' — Before edit" width="960" height="640" loading="lazy" decoding="async" />' +
             '<div class="ps-veil"></div>' +
             '<div class="ps-meta">' +
               '<div class="ps-meta-col">' +
@@ -3246,7 +3256,7 @@
           afterCard.className = 'd-card d-card-after' + demoCls;
           afterCard.setAttribute('data-pair-id', item.id);
           afterCard.innerHTML =
-            '<img class="ps-photo" src="' + item.afterImg + '" alt="' + item.title + ' — After Cloudy Pictures edit" loading="eager" decoding="async" />' +
+            '<img class="ps-photo" src="' + item.afterImg + '" alt="' + item.title + ' — After Cloudy Pictures edit" width="960" height="640" loading="lazy" decoding="async" />' +
             '<div class="ps-veil"></div>' +
             '<div class="ps-meta">' +
               '<div class="ps-meta-col">' +

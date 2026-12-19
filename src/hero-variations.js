@@ -1,7 +1,7 @@
 function stagingComparison(hero) {
   hero.innerHTML = `
-    <img src="/cloudypictures-assets/generated/before-virtual-staging.jpg" alt="Preview of the empty room before staging">
-    <img class="split-after" src="/cloudypictures-assets/portfolio/portfolio-4.jpg" alt="The same room with a sofa, tables and plants">
+    <img data-src="/cloudypictures-assets/generated/before-virtual-staging.webp" alt="Preview of the empty room before staging" width="960" height="640" decoding="async">
+    <img class="split-after" data-src="/cloudypictures-assets/portfolio/portfolio-4.webp" alt="The same room with a sofa, tables and plants" width="960" height="640" decoding="async">
     <div class="split-overlay">
       <div class="split-labels variant-label"><span>Before</span><span>After</span></div>
     </div>
@@ -35,8 +35,8 @@ function photoGallery(hero) {
   ];
   hero.innerHTML = shots.map((shot, index) => `
     <div class="photo-panel">
-      <img src="/cloudypictures-assets/portfolio/portfolio-${shot.photo}.jpg" alt="${shot.alt}">
-      <img class="preview" src="/cloudypictures-assets/generated/before-${shot.preview}.jpg" alt="" aria-hidden="true">
+      <img data-src="/cloudypictures-assets/portfolio/portfolio-${shot.photo}.webp" alt="${shot.alt}" width="960" height="640" decoding="async">
+      <img class="preview" data-src="/cloudypictures-assets/generated/before-${shot.preview}.webp" alt="" aria-hidden="true" width="960" height="640" decoding="async">
       <button type="button" class="panel-select" aria-label="Select ${shot.title}">
         <span class="panel-index variant-label">0${index + 1}</span>
         <span class="panel-title display-serif">${shot.title}</span>
@@ -138,11 +138,19 @@ lensCanvas.addEventListener('keydown', event => {
 });
 stack.querySelector('.split-photo').addEventListener('click', advance);
 
+function hydratePrint(print) {
+  print.querySelectorAll('img[data-src]').forEach(img => {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  });
+}
+
 function showPrint(index) {
   current = (index + prints.length) % prints.length;
   prints.forEach((print, i) => {
     print.dataset.position = (i - current + prints.length) % prints.length;
     print.inert = i !== current;
+    if (i === current) hydratePrint(print);
   });
   counter.textContent = String(current + 1).padStart(2, '0');
   counter.parentElement.setAttribute('aria-label', prints[current].querySelector('.print-caption span').textContent + ', ' + (current + 1) + ' of ' + prints.length);

@@ -174,7 +174,7 @@
 .proof-steps button[data-step="1"]:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
 .proof-steps button:active { transform: scale(.94); }
 .proof-steps svg { pointer-events: none; }
-.proof-count { font: 500 13px 'IBM Plex Mono', monospace; color: #767670; }
+.proof-count { font: 500 13px 'IBM Plex Mono', monospace; color: #555550; }
 .proof-count strong { font-weight: 500; color: var(--ink); }
 .proof-tip {
   font: 500 clamp(21px, 1.9vw, 34px)/1 Caveat, cursive;
