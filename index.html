@@ -2474,7 +2474,11 @@
       <div class="footer-links">
         <a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>
         <span aria-hidden="true">·</span>
+        <a href="mailto:kganeshsekar@gmail.com">kganeshsekar@gmail.com</a>
+        <span aria-hidden="true">·</span>
         <a href="tel:+918122772142">+91 81227 72142</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+916380767884">+91 63807 67884</a>
         <span aria-hidden="true">·</span>
         <button type="button" data-open-modal="booking">Book Edit</button>
         <span aria-hidden="true">·</span>
@@ -2682,8 +2686,12 @@
       const WEB3FORMS_ACCESS_KEY = '3cf06ad3-453b-4676-bdaf-59c0961e0456';
 
       const contactOptions =
-        '<div class="contact-options"><a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>' +
-        '<a href="tel:+918122772142">+91 81227 72142</a></div>';
+        '<div class="contact-options">' +
+        '<a href="mailto:info@cloudypictures.com">info@cloudypictures.com</a>' +
+        '<a href="mailto:kganeshsekar@gmail.com">kganeshsekar@gmail.com</a>' +
+        '<a href="tel:+918122772142">+91 81227 72142</a>' +
+        '<a href="tel:+916380767884">+91 63807 67884</a>' +
+        '</div>';
 
       function openModal(type) {
         if (type === 'contact') {
@@ -2759,7 +2767,7 @@
               statusEl.classList.add('is-success');
               statusEl.hidden = false;
             } catch (err) {
-              statusEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Please try again or email info@cloudypictures.com.';
+              statusEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Please try again or email info@cloudypictures.com / kganeshsekar@gmail.com.';
               statusEl.classList.add('is-error');
               statusEl.hidden = false;
             } finally {
